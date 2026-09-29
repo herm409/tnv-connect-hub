@@ -291,6 +291,17 @@
             <p class="text-slate-400 text-xs font-light leading-relaxed">What Google and old posts say about you before a job or offer.</p>
           </a>
 
+          <a data-base="https://advantage.wearetnv.com" href="https://advantage.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-teal-500 border-l-[3px] border-l-teal-400/70">
+            <div class="flex justify-between items-start mb-3">
+              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(15,118,110,.5),rgba(5,6,15,.65)),url('https://advantage.wearetnv.com/social_share.jpg');">
+                <div class="w-full h-full flex items-center justify-center text-teal-200 text-lg"><i class="fas fa-scale-balanced"></i></div>
+              </div>
+              <i class="fas fa-arrow-right text-slate-600 group-hover:text-teal-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
+            </div>
+            <h3 class="text-white font-display font-bold text-lg mb-1">The Access Advantage</h3>
+            <p class="text-slate-400 text-xs font-light leading-relaxed">Why legal access is an advantage — then the free app.</p>
+          </a>
+
           <a data-base="https://solutions.wearetnv.com" href="https://solutions.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-purple-500 border-l-[3px] border-l-purple-400/70">
             <div class="flex justify-between items-start mb-3">
               <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(124,58,237,.5),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=300&q=60');">
@@ -620,13 +631,15 @@
 
     function cascadePersonalization(linkSlug) {
       const vName = viewerFirstName();
-      const params = new URLSearchParams();
-      if (linkSlug) params.set('link', linkSlug);
-      if (vName) params.set('vName', vName);
-      const queryStr = params.toString() ? `?${params.toString()}` : '';
       document.querySelectorAll('.tnv-tree-link').forEach(a => {
         const base = a.getAttribute('data-base');
-        if (base) a.href = `${base}${queryStr}`;
+        if (!base) return;
+        const params = new URLSearchParams();
+        if (linkSlug) params.set('link', linkSlug);
+        const isParents = base.indexOf('://parents.wearetnv.com') !== -1;
+        if (vName && !isParents) params.set('vName', vName);
+        const queryStr = params.toString() ? `?${params.toString()}` : '';
+        a.href = `${base}${queryStr}`;
       });
     }
 
