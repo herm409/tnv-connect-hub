@@ -130,3 +130,13 @@ test('Public copy has zero banned phrases, zero em/en dashes, zero HighLevel/Neo
     }
   }
 });
+
+test('Social and custom links container renders above the LegalShield resource doors in index.html', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const actionsIdx = html.indexOf('id="quick-actions"');
+  const socialsIdx = html.indexOf('id="socials-list"');
+  const doorsIdx = html.indexOf('id="doors-section"');
+  assert.ok(actionsIdx > 0, 'quick-actions missing');
+  assert.ok(socialsIdx > actionsIdx, 'socials-list should come after primary actions');
+  assert.ok(doorsIdx > socialsIdx, 'socials-list should render above doors-section');
+});
