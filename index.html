@@ -1,816 +1,691 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#05060f">
-  <meta name="color-scheme" content="dark">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Connect | Team NuVision</title>
-  <meta name="description" content="Legal protection, identity, business solutions, and a honest look at extra income — pick the door that matches your life.">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Team NuVision">
-  <meta property="og:url" content="https://connect.wearetnv.com">
-  <meta property="og:title" content="Connect | Team NuVision">
-  <meta property="og:description" content="Legal protection, identity, business solutions, and a honest look at extra income — pick the door that matches your life.">
-  <meta property="og:image" content="https://connect.wearetnv.com/connect-share.png">
-  <meta property="og:image:secure_url" content="https://connect.wearetnv.com/connect-share.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Team NuVision Connect — start here">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Connect | Team NuVision">
-  <meta name="twitter:description" content="Legal protection, identity, business solutions, and a honest look at extra income — pick the door that matches your life.">
-  <meta name="twitter:image" content="https://connect.wearetnv.com/connect-share.png">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>LegalShield Independent Associate</title>
+  <meta name="description" content="Personal business card and LegalShield resources. Ask your associate for their personal link.">
+  <meta name="theme-color" content="#10244a">
   <link rel="manifest" href="/manifest.json">
-  <link rel="icon" type="image/png" href="https://powerup.wearetnv.com/tnv-logo-white.png">
-  <link rel="apple-touch-icon" href="https://powerup.wearetnv.com/tnv-logo-white.png">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:#ece6da;color:#10244a;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:20px 16px 32px;-webkit-font-smoothing:antialiased}
+    .card{width:100%;max-width:420px;background:#f7f2e9;border:1px solid #e6dfd1;border-radius:20px;padding:24px 20px;box-shadow:0 12px 40px rgba(16,36,74,.12)}
+    .hidden,[hidden]{display:none !important}
+    .brand{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5b6475}
+    h1{margin:10px 0 2px;font-size:28px;line-height:1.15;letter-spacing:-.01em}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="preconnect" href="https://images.unsplash.com">
+    /* Hero (Field Card Edition 1 hero-fade + optional circle treatment) */
+    .hero{position:relative;margin:-24px -20px 0;aspect-ratio:4/4.35;border-radius:20px 20px 0 0;overflow:hidden;background:#10244a}
+    .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+    .hero-initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:84px;font-size:74px;font-weight:800;letter-spacing:.04em;color:#f7f2e9;background:linear-gradient(180deg,#10244a 0%,#1d3766 100%)}
+    .hero.has-photo .hero-initials{display:none}
+    .hero-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,242,233,0) 44%,rgba(247,242,233,.72) 72%,#f7f2e9 96%);pointer-events:none}
+    .hero-scrim{position:absolute;left:0;right:0;bottom:0;padding:22px 20px 10px;text-align:center}
+    .hero-scrim h1{margin:0;color:#10244a;font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+    .hero-scrim .rule{display:block;width:76px;height:4px;border-radius:2px;background:#e07b2a;margin:12px auto 10px}
+    .hero-scrim .subtitle{margin:4px 0 0;color:#3d4a63;font-size:14px;font-weight:600}
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            tnv: {
-              bg: '#05060f',
-              wash: '#1e1b4b',
-              card: 'rgba(12, 18, 42, 0.75)',
-              cardHover: 'rgba(18, 26, 58, 0.92)',
-              cyan: '#4cc9f0',
-              gold: '#f4c430',
-              purple: '#7C3AED',
-              muted: '#9aa8c7',
-            },
-          },
-          animation: {
-            'fade-in-up': 'fadeInUp 0.55s ease-out forwards',
-            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          },
-          keyframes: {
-            fadeInUp: {
-              '0%': { opacity: '0', transform: 'translateY(14px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            }
-          }
-        },
-      },
-    }
-  </script>
-  <style type="text/tailwindcss">
-    @layer utilities {
-      .glass-card {
-        @apply backdrop-blur-xl border border-white/10 transition-all duration-300 relative overflow-hidden;
-        background: rgba(12, 18, 42, 0.75);
-      }
-      .glass-card:hover, .glass-card:active {
-        background: rgba(18, 26, 58, 0.92);
-        @apply border-white/20 -translate-y-0.5 shadow-lg shadow-black/40;
-      }
-      .safe-pt { padding-top: max(env(safe-area-inset-top), 0.75rem); }
-      .safe-pb { padding-bottom: max(env(safe-area-inset-bottom), 1.5rem); }
-      .link-group-title {
-        @apply text-[11px] font-black tracking-[0.16em] uppercase text-slate-500 mb-3 px-1 flex items-center gap-2;
-      }
-      .link-group-title::after {
-        content: '';
-        @apply h-px bg-white/10 flex-grow;
-      }
-      .path-chip {
-        @apply flex-shrink-0 snap-start rounded-full border px-3.5 py-2 text-[11px] font-black uppercase tracking-wider transition-all;
-      }
-    }
+    .hero-circle{aspect-ratio:auto;background:#f7f2e9;display:flex;flex-direction:column;align-items:center;padding:20px 16px 4px;margin:-24px -20px 0}
+    .hero-circle-photo{width:136px;height:136px;border-radius:50%;overflow:hidden;border:3px solid #10244a;background:#10244a;position:relative;flex:none}
+    .hero-circle-photo .hero-photo{object-position:center 20%}
+    .hero-circle .hero-initials{padding-bottom:0;font-size:48px}
+    .hero-circle-text{text-align:center;margin-top:12px;width:100%}
+    .hero-circle-text h1{margin:0;color:#10244a;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+    .hero-circle-text .rule{display:block;width:64px;height:4px;border-radius:2px;background:#e07b2a;margin:10px auto 8px}
+    .hero-circle-text .subtitle{margin:4px 0 0;color:#3d4a63;font-size:14px;font-weight:600}
 
-    body {
-      background-color: #05060f;
-      color: #f8fafc;
-      -webkit-tap-highlight-color: transparent;
+    /* Primary Actions */
+    .actions{display:grid;gap:10px;margin:18px 0 22px}
+    .actions a,.actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:0}
+    .actions .primary{min-height:52px;font-size:17px;font-weight:700;background:#e07b2a;color:#10244a}
+    .share-open{width:100%;background:#10244a;color:#f7f2e9;font-size:15px}
+    .quick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .quick-row.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quick-row.one-col{grid-template-columns:1fr}
+    .secondary{background:#fffdf9;color:#10244a;border:1.5px solid #10244a !important;font-size:14px;padding:0 10px}
+    .primary,.secondary,.share-open,.social-pill,.copy-btn,.door{transition:transform .2s cubic-bezier(.23,1,.32,1),background-color .2s cubic-bezier(.23,1,.32,1),border-color .2s cubic-bezier(.23,1,.32,1)}
+    .primary:active,.secondary:active,.share-open:active,.door:active{transform:scale(.985)}
+    @media (hover:hover){
+      .primary:hover{background:#ea8a3c}
+      .secondary:hover{background:#fff}
+      .share-open:hover{background:#1b3463}
+      .social-pill:hover{border-color:#10244a}
+      .door:hover{border-color:#10244a;background:#fff}
     }
+    .primary:focus-visible,.secondary:focus-visible,.share-open:focus-visible,.social-pill:focus-visible,.copy-btn:focus-visible,.door:focus-visible,.cat-trigger:focus-visible,.more-doors-summary:focus-visible{outline:3px solid #e07b2a;outline-offset:2px}
 
-    .hero-scene {
-      background-image:
-        linear-gradient(180deg, rgba(5, 6, 15, 0.35) 0%, rgba(5, 6, 15, 0.55) 42%, #05060f 100%),
-        radial-gradient(ellipse 80% 60% at 80% 10%, rgba(76, 201, 240, 0.18), transparent 55%),
-        radial-gradient(ellipse 70% 50% at 10% 30%, rgba(124, 58, 237, 0.22), transparent 50%),
-        url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1600&q=70');
-      background-size: cover;
-      background-position: center 30%;
-    }
+    /* 18 LegalShield Resource Doors */
+    .doors{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 18px}
+    .door{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 14px;border-radius:14px;border:1px solid #d6cdbc;background:#fffdf9;color:#10244a;text-decoration:none}
+    .door-icon{width:38px;height:38px;border-radius:10px;background:#f3ebdd;color:#10244a;display:flex;align-items:center;justify-content:center;flex:none}
+    .door-copy{flex:1;min-width:0}
+    .door-title{display:block;font-size:15px;font-weight:700;line-height:1.25;color:#10244a}
+    .door-sub{display:block;font-size:12.5px;line-height:1.35;color:#525c6e;margin-top:2px}
+    .door-arrow{color:#8c95a6;flex:none}
+    .door-listed{min-height:52px;padding:10px 12px;border-radius:12px}
+    .door-listed .door-icon{width:34px;height:34px}
+    .door-listed .door-title{font-size:14px}
+    .door-listed .door-sub{font-size:12px}
 
-    .card-thumb {
-      background-size: cover;
-      background-position: center;
-    }
+    /* Collapsible More Resources Drawer + Single-open Categories */
+    .more-doors{border:1.5px solid #d6cdbc;border-radius:16px;background:#f3ece0;overflow:hidden}
+    .more-doors-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:12px 14px;cursor:pointer;font-weight:700;color:#10244a;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    .more-doors-summary::-webkit-details-marker{display:none}
+    .more-doors-meta{display:inline-flex;align-items:center;gap:8px}
+    .more-doors-count{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e8dfd0;color:#3d4a63}
+    .more-doors-chevron{color:#3d4a63;transition:transform 220ms cubic-bezier(.23,1,.32,1)}
+    .more-doors[open]>.more-doors-summary .more-doors-chevron{transform:rotate(180deg);color:#e07b2a}
+    .more-doors-body{padding:0 10px 10px;display:grid;gap:8px}
 
-    .path-chip.is-on {
-      @apply bg-tnv-cyan text-slate-950 border-tnv-cyan shadow-[0_0_20px_rgba(76,201,240,0.25)];
-    }
-    .path-chip.is-off {
-      @apply bg-white/5 text-slate-300 border-white/10;
-    }
+    .cat-group{border:1px solid #d6cdbc;border-radius:12px;background:#fffdf9;overflow:hidden}
+    .cat-trigger{width:100%;appearance:none;border:0;background:transparent;color:#10244a;font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:10px 12px;cursor:pointer;text-align:left}
+    .cat-meta{display:inline-flex;align-items:center;gap:8px}
+    .cat-count{font-size:11.5px;font-weight:700;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#f3ebdd;color:#3d4a63;display:inline-flex;align-items:center;justify-content:center}
+    .cat-group[data-open="true"] .cat-count{background:#10244a;color:#f7f2e9}
+    .cat-chevron{color:#3d4a63;transition:transform 220ms cubic-bezier(.23,1,.32,1),color 180ms cubic-bezier(.23,1,.32,1)}
+    .cat-group[data-open="true"] .cat-chevron{transform:rotate(180deg);color:#e07b2a}
+    .cat-list{display:grid;gap:8px;padding:8px 9px 10px;border-top:1px solid #e6dfd1;background:#f7f2e9}
+    .cat-group[data-open="false"] .cat-list{display:none}
 
-    body[data-path="protect"]   .section-block:not([data-path="protect"]) { display: none; }
-    body[data-path="business"]  .section-block:not([data-path="business"]) { display: none; }
-    body[data-path="income"]    .section-block:not([data-path="income"]) { display: none; }
-    body[data-path="member"]    .section-block:not([data-path="member"]) { display: none; }
+    /* Contact Details */
+    .details{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid #e6dfd1}
+    .details li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e6dfd1}
+    .details .detail-label{color:#5b6475;font-size:14px;flex-shrink:0}
+    .details .detail-value{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+    .details a{color:#10244a;font-weight:600;font-size:14px;text-decoration:none;overflow-wrap:anywhere;text-align:right}
+    .copy-btn{appearance:none;border:1px solid #d6cdbc;background:#fffdf9;color:#10244a;font:inherit;font-size:12px;font-weight:600;min-height:36px;padding:6px 10px;border-radius:10px;cursor:pointer;flex-shrink:0}
 
-    @media (prefers-reduced-motion: reduce) {
-      .animate-fade-in-up { animation: none !important; opacity: 1 !important; transform: none !important; }
-      .hero-scene { background-attachment: scroll; }
+    /* Social & Website Pills (from Personal Links hubLinks) */
+    .socials{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .social-pill{flex:1 1 calc(50% - 4px);min-width:120px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid #d6cdbc;background:#fffdf9;color:#10244a;font-size:13px;font-weight:600;text-decoration:none;text-align:center}
+    .social-pill .icon{width:17px;height:17px;flex:none}
+
+    /* Footer */
+    .card-footer{margin-top:16px;padding-top:16px;border-top:1px solid #e6dfd1;text-align:center}
+    .card-footer p{margin:0;font-size:12px;color:#525c6e}
+    .card-footer .footer-strong{font-weight:700;color:#3d4a63;margin-bottom:4px}
+
+    /* Referral Required Fallback */
+    .fallback{text-align:center;padding:24px 6px 10px}
+    .fallback-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#f3ebdd;border:1px solid #d6cdbc;color:#10244a;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+    .fallback h1{font-size:26px;margin:0 0 10px;color:#10244a}
+    .fallback p{margin:0 auto 14px;max-width:340px;font-size:15px;color:#3d4a63;line-height:1.55}
+    .fallback-note{font-size:13px;color:#5b6475}
+
+    /* Share Yours Modal Sheet (Field Card Edition 1) */
+    .sheet-backdrop{position:fixed;inset:0;z-index:40;background:rgba(16,36,74,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+    .sheet{width:100%;max-width:420px;background:#f7f2e9;border:1px solid #e6dfd1;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(16,36,74,.35);max-height:92svh;overflow-y:auto}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .sheet-head h2{margin:0;font-size:20px;color:#10244a}
+    .sheet-close{background:none;border:0;font-size:28px;line-height:1;color:#3d4a63;cursor:pointer;padding:0 4px}
+    .sheet-hint{margin:6px 0 4px;font-size:14px;color:#3d4a63}
+    .sheet label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px;color:#10244a}
+    .sheet label span{font-weight:400;color:#5b6475}
+    .sheet input,.sheet textarea{display:block;width:100%;padding:12px;border-radius:10px;border:1px solid #cfc5b3;background:#fffdf9;color:#10244a;font:inherit;font-size:16px}
+    .sheet textarea{resize:vertical}
+    .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+    .share-error{margin:12px 0 0;color:#a3261c;font-size:14px;font-weight:600}
+    .share-send{display:block;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:#e07b2a;color:#10244a;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+    .share-send:disabled{opacity:.6;cursor:not-allowed}
+    #share-thanks{text-align:center;padding:12px 0 4px}
+    .thanks-text{font-size:20px;font-weight:700;margin:8px 0 4px;color:#10244a}
+
+    /* Save Contact -> Share Yours Prompt */
+    .save-prompt{position:fixed;left:8px;right:8px;bottom:8px;z-index:20;max-width:404px;margin:0 auto;padding:16px;border:2px solid #e07b2a;border-radius:16px;background:#10244a;color:#f7f2e9;box-shadow:0 18px 48px rgba(16,36,74,.5),0 2px 6px rgba(16,36,74,.35)}
+    .save-prompt p{margin:0 0 12px;font-weight:700;font-size:16px;text-align:center;color:#f7f2e9}
+    .save-prompt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .save-prompt button{min-height:44px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+    .save-prompt-share{border:0;background:#e07b2a;color:#10244a}
+    .save-prompt-later{border:1.5px solid #f7f2e9;background:transparent;color:#f7f2e9}
+
+    /* Loading state */
+    .loading-state{padding:48px 12px;text-align:center;color:#525c6e;font-size:15px}
+
+    @media (max-width:480px){
+      body{padding:0}
+      .card{border:0;border-radius:0;box-shadow:none;padding-top:0;min-height:100svh}
+      .hero{margin:0 -20px;border-radius:0}
+      .hero-circle{margin:0 -20px;border-radius:0;padding-top:18px}
     }
-    .when-named:has(.viewer-name:empty) { display: none !important; }
-    html.has-vname .when-unnamed { display: none !important; }
-    html.has-vname .when-named:not(.when-no-agency) { display: revert !important; }
-    html.has-vname .when-named.flex { display: flex !important; }
-    html.has-vname .when-named.inline-flex { display: inline-flex !important; }
-    html.has-vname .when-named.block { display: block !important; }
-    html.has-vname .when-named.inline { display: inline !important; }
-    html.has-vname .viewer-name:empty::before { content: var(--tnv-vname); }
+    @media (prefers-reduced-motion:reduce){
+      .primary,.secondary,.share-open,.social-pill,.copy-btn,.door,.more-doors-chevron,.cat-chevron{transition:none}
+      .primary:active,.secondary:active,.share-open:active,.door:active{transform:none}
+    }
   </style>
-  <script>
-  (function () {
-    function viewerFirstName() {
-      try {
-        var p = new URLSearchParams(location.search);
-        var raw = String(p.get('vName') || p.get('first') || '').trim();
-        var clean = raw.replace(/[<>&"]/g, '').replace(/\s+/g, ' ').slice(0, 40);
-        if (!clean || !/^[A-Za-z][A-Za-z .'\-]{0,39}$/.test(clean)) return '';
-        return clean;
-      } catch (e) { return ''; }
-    }
-    window.__tnvViewerFirstName = viewerFirstName;
-    window.__tnvPaintViewerName = function () {
-      var name = viewerFirstName();
-      document.querySelectorAll('.when-unnamed').forEach(function (el) {
-        el.classList.toggle('hidden', !!name);
-      });
-      document.querySelectorAll('.viewer-name').forEach(function (el) { el.textContent = name; });
-      document.querySelectorAll('.when-named').forEach(function (el) {
-        if (el.classList.contains('when-no-agency')) return;
-        el.classList.toggle('hidden', !name);
-      });
-    };
-    var name = viewerFirstName();
-    if (name) {
-      document.documentElement.classList.add('has-vname');
-      document.documentElement.style.setProperty('--tnv-vname', JSON.stringify(name));
-    }
-  })();
-  </script>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#f4c430] selection:text-slate-950" data-path="all">
+<body>
+  <main class="card" id="app-card">
+    <div id="loading-view" class="loading-state" role="status" aria-live="polite">
+      Loading card...
+    </div>
 
-  <!-- Personalized invite bar: compact, only when affiliate + phone -->
-  <div id="associate-banner" class="hidden fixed top-0 left-0 right-0 z-[60] safe-pt bg-[#05060f]/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-      <p class="text-[12px] text-slate-300 min-w-0 flex items-center gap-2">
-        <img id="associate-face" alt="" width="28" height="28" class="hidden h-7 w-7 rounded-full object-cover shrink-0">
-        <span class="truncate">Invited by <strong id="associate-name" class="text-white font-semibold">Associate</strong></span>
+    <div id="card-view" class="hidden">
+      <div id="hero-slot"></div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="btn-save-contact">Save Contact</button>
+        <button type="button" class="share-open" id="btn-open-share">Share yours</button>
+        <div class="quick-row" id="quick-actions"></div>
+      </div>
+
+      <section class="doors" id="doors-section" aria-label="LegalShield Resources"></section>
+
+      <ul class="details hidden" id="details-list"></ul>
+
+      <div class="socials hidden" id="socials-list" aria-label="Social and website links"></div>
+
+      <footer class="card-footer">
+        <p class="footer-strong" id="footer-associate"></p>
+        <p>Not a corporate LegalShield page. Individual results vary.</p>
+      </footer>
+    </div>
+
+    <div id="fallback-view" class="fallback hidden">
+      <div class="fallback-badge">Referral Required</div>
+      <h1>Personal Link Required</h1>
+      <p>
+        This business card requires a personal link from a LegalShield Independent Associate.
       </p>
-      <div class="flex items-center gap-2 flex-shrink-0">
-        <a id="associate-phone-link" class="hidden h-9 px-3 rounded-lg border border-white/15 text-[11px] font-black uppercase tracking-wider text-white flex items-center gap-1.5">
-          <i class="fas fa-phone text-[10px]"></i> Call
-        </a>
-        <a id="associate-sms-link" class="hidden h-9 px-3 rounded-lg bg-[#f4c430] text-slate-950 text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
-          <i class="fas fa-comment text-[10px]"></i> Text
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <header class="hero-scene relative overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(30,27,75,0.45),transparent_70%)] pointer-events-none"></div>
-    <div class="relative max-w-2xl mx-auto px-4 pt-16 sm:pt-20 pb-8 text-center">
-      <div class="animate-fade-in-up">
-        <div id="associate-avatar" class="relative w-[7.25rem] h-[7.25rem] mx-auto mb-5">
-          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-[#4cc9f0] via-[#7C3AED] to-[#f4c430] p-[2px] shadow-[0_0_40px_rgba(76,201,240,0.22)]">
-            <div class="w-full h-full rounded-full bg-[#05060f] flex items-center justify-center overflow-hidden">
-              <img id="associate-photo" alt="" class="hidden w-full h-full object-cover">
-              <span id="associate-initials" class="text-4xl font-display font-black text-white tracking-wider">TN</span>
-            </div>
-          </div>
-          <div class="absolute bottom-1 right-1 w-5 h-5 bg-[#05060f] rounded-full flex items-center justify-center">
-            <div class="w-3.5 h-3.5 bg-emerald-500 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.55)]"></div>
-          </div>
-        </div>
-
-        <h1 class="font-display text-[1.85rem] sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-          <span class="affiliate-only hidden" id="hub-name">Team NuVision</span>
-          <span class="generic-only">Team NuVision</span>
-        </h1>
-
-        <div class="inline-flex items-center gap-2 text-tnv-cyan text-[10px] font-black tracking-[0.18em] uppercase mb-4 bg-tnv-cyan/10 px-3 py-1 rounded-full border border-tnv-cyan/25">
-          <i class="fas fa-shield-alt"></i>
-          <span>Independent Associate</span>
-        </div>
-
-        <p class="text-tnv-muted max-w-md mx-auto leading-relaxed text-sm sm:text-[15px] when-unnamed">
-          Legal protection, identity, business solutions, and a honest look at extra income. Pick the door that matches your life.
-        </p>
-        <p class="text-slate-200 max-w-md mx-auto leading-relaxed text-sm sm:text-[15px] when-named hidden">
-          Hi <span class="viewer-name font-semibold text-white"></span> — everything is in one place so you are not hunting links. Start with what you actually need.
-        </p>
-        <script>if (window.__tnvPaintViewerName) window.__tnvPaintViewerName();</script>
-
-        <div id="hero-contact" class="hidden mt-5 flex items-center justify-center gap-2">
-          <a id="hero-phone" class="hidden h-11 px-5 rounded-xl border border-white/15 bg-white/5 text-white text-xs font-black uppercase tracking-wider items-center gap-2">
-            <i class="fas fa-phone"></i> Call
-          </a>
-          <a id="hero-sms" class="hidden h-11 px-5 rounded-xl bg-[#f4c430] text-slate-950 text-xs font-black uppercase tracking-wider items-center gap-2 shadow-[0_0_24px_rgba(244,196,48,0.25)]">
-            <i class="fas fa-comment"></i> Text me
-          </a>
-        </div>
-
-        <div id="hub-social" class="hidden mt-5 flex-wrap items-center justify-center gap-2"></div>
-      </div>
-    </div>
-  </header>
-
-  <div id="path-bar" class="sticky top-0 z-40 bg-[#05060f]/85 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex gap-2 overflow-x-auto snap-x snap-mandatory scrollbar-none" style="scrollbar-width:none;-webkit-overflow-scrolling:touch;">
-      <button type="button" class="path-chip is-on" data-filter="all">All doors</button>
-      <button type="button" class="path-chip is-off" data-filter="protect">Protect family</button>
-      <button type="button" class="path-chip is-off" data-filter="business">I own a business</button>
-      <button type="button" class="path-chip is-off" data-filter="income">Extra income</button>
-      <button type="button" class="path-chip is-off" data-filter="member">I’m a member</button>
-    </div>
-  </div>
-
-  <main class="flex-grow w-full max-w-2xl mx-auto px-4 pt-8 pb-12 safe-pb z-10 relative">
-    <div class="w-full space-y-10">
-
-      <!-- Protect -->
-      <section class="section-block animate-fade-in-up" data-path="protect" style="animation-delay: 0.05s;">
-        <h2 class="link-group-title">Protect your family</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-          <a data-base="https://makeawill.wearetnv.com" href="https://makeawill.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-emerald-500 border-l-[3px] border-l-emerald-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(16,185,129,.45),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-emerald-200 text-lg"><i class="fas fa-file-signature"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-emerald-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Make-A-Will</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">Put something in writing for the people who depend on you.</p>
-          </a>
-
-          <a data-base="https://ids.wearetnv.com" href="https://ids.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-sky-500 border-l-[3px] border-l-sky-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(14,165,233,.45),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-sky-200 text-lg"><i class="fas fa-user-shield"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-sky-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">IDShield</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">Identity theft, AI voice clones, and data leaks — one briefing.</p>
-          </a>
-
-          <a data-base="https://reputation.wearetnv.com" href="https://reputation.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 border-l-[3px] border-l-indigo-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(99,102,241,.45),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-indigo-200 text-lg"><i class="fas fa-search"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-indigo-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Reputation</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">What Google and old posts say about you before a job or offer.</p>
-          </a>
-
-          <a data-base="https://advantage.wearetnv.com" href="https://advantage.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-teal-500 border-l-[3px] border-l-teal-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(15,118,110,.5),rgba(5,6,15,.65)),url('https://advantage.wearetnv.com/social_share.jpg');">
-                <div class="w-full h-full flex items-center justify-center text-teal-200 text-lg"><i class="fas fa-scale-balanced"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-teal-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">The Access Advantage</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">Why legal access is an advantage — then the free app.</p>
-          </a>
-
-          <a data-base="https://solutions.wearetnv.com" href="https://solutions.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-purple-500 border-l-[3px] border-l-purple-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(124,58,237,.5),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-purple-200 text-lg"><i class="fas fa-mobile-screen"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-purple-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Download the App</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">Get the LegalShield app and create a free account on your phone.</p>
-          </a>
-        </div>
-      </section>
-
-      <!-- Income -->
-      <section class="section-block animate-fade-in-up" data-path="income" style="animation-delay: 0.12s;">
-        <h2 class="link-group-title">Career &amp; opportunity</h2>
-        <div class="space-y-3">
-
-          <a data-base="https://culture.wearetnv.com" href="https://culture.wearetnv.com" class="tnv-tree-link group flex items-center p-1 rounded-2xl outline-none focus:ring-2 focus:ring-tnv-gold relative overflow-hidden border border-amber-400/25 bg-gradient-to-r from-amber-900/30 via-purple-900/25 to-blue-900/30 shadow-[0_0_28px_rgba(244,196,48,0.08)]">
-            <div class="flex items-center w-full rounded-xl p-4 relative z-10" style="background:rgba(5,6,15,0.72);">
-              <div class="w-14 h-14 rounded-xl mr-4 flex-shrink-0 overflow-hidden card-thumb border border-amber-400/30" style="background-image:linear-gradient(135deg,rgba(244,196,48,.4),rgba(5,6,15,.55)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-[#f4c430] text-2xl"><i class="fas fa-users"></i></div>
-              </div>
-              <div class="flex-grow text-left">
-                <div class="text-[10px] font-black text-[#f4c430] uppercase tracking-wider mb-1">See the vision</div>
-                <h3 class="text-white font-display font-bold text-lg mb-0.5">Discover NuVision</h3>
-                <p class="text-slate-400 text-xs font-light">A honest look at the team and whether extra income fits your life.</p>
-              </div>
-              <i class="fas fa-chevron-right text-slate-500 group-hover:text-[#f4c430] ml-2"></i>
-            </div>
-          </a>
-
-          <a data-base="https://student.wearetnv.com" href="https://student.wearetnv.com" class="tnv-tree-link glass-card flex items-center p-4 rounded-2xl group w-full text-left outline-none focus:ring-2 focus:ring-fuchsia-500">
-            <div class="w-12 h-12 rounded-xl mr-4 flex-shrink-0 overflow-hidden card-thumb border border-fuchsia-400/20" style="background-image:linear-gradient(135deg,rgba(232,121,249,.4),rgba(5,6,15,.6)),url('https://images.unsplash.com/photo-1523580494863-6f3031224f19?auto=format&fit=crop&w=300&q=60');">
-              <div class="w-full h-full flex items-center justify-center text-fuchsia-200 text-xl"><i class="fas fa-graduation-cap"></i></div>
-            </div>
-            <div class="flex-grow">
-              <h3 class="text-white font-semibold text-base mb-0.5">Student opportunity</h3>
-              <p class="text-slate-400 text-xs font-light">Build around school, not instead of it. Parent briefing next door.</p>
-            </div>
-            <i class="fas fa-arrow-right text-slate-500 -rotate-45 group-hover:rotate-0 group-hover:text-fuchsia-400 transition-transform"></i>
-          </a>
-
-          <a data-base="https://parents.wearetnv.com" href="https://parents.wearetnv.com" class="tnv-tree-link glass-card flex items-center p-4 rounded-2xl group w-full text-left outline-none focus:ring-2 focus:ring-sky-500">
-            <div class="w-12 h-12 rounded-xl mr-4 flex-shrink-0 overflow-hidden card-thumb border border-sky-400/20" style="background-image:linear-gradient(135deg,rgba(56,189,248,.35),rgba(5,6,15,.6)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=300&q=60');">
-              <div class="w-full h-full flex items-center justify-center text-sky-200 text-xl"><i class="fas fa-house-user"></i></div>
-            </div>
-            <div class="flex-grow">
-              <h3 class="text-white font-semibold text-base mb-0.5">For parents</h3>
-              <p class="text-slate-400 text-xs font-light">Facts for Mom and Dad. Membership first.</p>
-            </div>
-            <i class="fas fa-arrow-right text-slate-500 -rotate-45 group-hover:rotate-0 group-hover:text-sky-400 transition-transform"></i>
-          </a>
-        </div>
-      </section>
-
-      <!-- Business -->
-      <section class="section-block animate-fade-in-up" data-path="business" style="animation-delay: 0.18s;">
-        <h2 class="link-group-title">Business solutions</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-          <a data-base="https://owners.wearetnv.com" href="https://owners.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-stone-400 border-l-[3px] border-l-amber-500/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(168,162,158,.4),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-amber-200 text-lg"><i class="fas fa-store"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-amber-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">For owners</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">Why shops without legal access play at a disadvantage — then a 3-minute assessment.</p>
-          </a>
-
-          <a data-base="https://sb.wearetnv.com" href="https://sb.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-amber-500 border-l-[3px] border-l-amber-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(245,158,11,.4),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-amber-200 text-lg"><i class="fas fa-clipboard-list"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-amber-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Small Business</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">3-minute assessment — which protection path fits. Send For owners first if they still need the why.</p>
-          </a>
-
-          <a data-base="https://eb.wearetnv.com" href="https://eb.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-cyan-500 border-l-[3px] border-l-cyan-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(6,182,212,.4),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-cyan-200 text-lg"><i class="fas fa-building"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-cyan-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Employer Benefits</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">A no-cost benefit conversation for decision makers.</p>
-          </a>
-
-          <a data-base="https://realestate.wearetnv.com" href="https://realestate.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-teal-500 border-l-[3px] border-l-teal-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(20,184,166,.4),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1560518883-ce08b4f87532?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-teal-200 text-lg"><i class="fas fa-house"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-teal-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Real Estate</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">Partner portal so agents can protect the people they close.</p>
-          </a>
-
-          <a data-base="https://financial.wearetnv.com" href="https://financial.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-yellow-500 border-l-[3px] border-l-yellow-400/70">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(234,179,8,.4),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-yellow-200 text-lg"><i class="fas fa-chart-line"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-yellow-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Financial Pros</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">B2B door for CPAs, RIAs, and tax professionals.</p>
-          </a>
-
-          <a data-base="https://ls.wearetnv.com" href="https://ls.wearetnv.com" class="tnv-tree-link glass-card group flex flex-col p-5 rounded-2xl outline-none focus:ring-2 focus:ring-rose-500 border-l-[3px] border-l-rose-400/70 sm:col-span-2">
-            <div class="flex justify-between items-start mb-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden card-thumb border border-white/10" style="background-image:linear-gradient(135deg,rgba(244,63,94,.4),rgba(5,6,15,.65)),url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=300&q=60');">
-                <div class="w-full h-full flex items-center justify-center text-rose-200 text-lg"><i class="fas fa-id-card"></i></div>
-              </div>
-              <i class="fas fa-arrow-right text-slate-600 group-hover:text-rose-400 transition-colors -rotate-45 group-hover:rotate-0"></i>
-            </div>
-            <h3 class="text-white font-display font-bold text-lg mb-1">Licensed Agents</h3>
-            <p class="text-slate-400 text-xs font-light leading-relaxed">Add legal and identity protection next to P&amp;C, life, or health.</p>
-          </a>
-        </div>
-      </section>
-
-      <!-- Members -->
-      <section class="section-block animate-fade-in-up" data-path="member" style="animation-delay: 0.24s;">
-        <h2 class="link-group-title">Current members &amp; guests</h2>
-        <div class="space-y-3">
-
-          <a data-base="https://powerup.wearetnv.com" href="https://powerup.wearetnv.com" class="tnv-tree-link glass-card flex items-center p-4 rounded-2xl group w-full text-left outline-none focus:ring-2 focus:ring-orange-500 border border-orange-500/20">
-            <div class="w-12 h-12 rounded-xl mr-4 flex-shrink-0 overflow-hidden card-thumb border border-orange-400/20" style="background-image:linear-gradient(135deg,rgba(249,115,22,.45),rgba(5,6,15,.6)),url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=300&q=60');">
-              <div class="w-full h-full flex items-center justify-center text-orange-200 text-xl"><i class="fas fa-bolt"></i></div>
-            </div>
-            <div class="flex-grow">
-              <h3 class="text-white font-semibold text-base mb-0.5">Maximize your coverage</h3>
-              <p class="text-slate-400 text-xs font-light">Already a member? Take the Power Up tour the same day you enroll.</p>
-            </div>
-            <i class="fas fa-arrow-right text-slate-500 -rotate-45 group-hover:rotate-0 group-hover:text-orange-400 transition-transform"></i>
-          </a>
-
-          <a data-base="https://feedback.wearetnv.com" href="https://feedback.wearetnv.com" class="tnv-tree-link glass-card flex items-center p-4 rounded-2xl group w-full text-left outline-none focus:ring-2 focus:ring-amber-300">
-            <div class="w-12 h-12 rounded-xl mr-4 flex-shrink-0 overflow-hidden card-thumb border border-amber-300/20" style="background-image:linear-gradient(135deg,rgba(252,211,77,.35),rgba(5,6,15,.6)),url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=300&q=60');">
-              <div class="w-full h-full flex items-center justify-center text-amber-200 text-xl"><i class="fas fa-bell"></i></div>
-            </div>
-            <div class="flex-grow">
-              <h3 class="text-white font-semibold text-base mb-0.5">After the meeting</h3>
-              <p class="text-slate-400 text-xs font-light">Two minutes of feedback if you just sat through a presentation.</p>
-            </div>
-            <i class="fas fa-arrow-right text-slate-500 -rotate-45 group-hover:rotate-0 group-hover:text-amber-300 transition-transform"></i>
-          </a>
-        </div>
-      </section>
+      <p class="fallback-note">
+        Reach back out to the person who shared this with you and ask for their personal link.
+      </p>
+      <footer class="card-footer">
+        <p class="footer-strong">LegalShield Independent Associate</p>
+        <p>Not a corporate LegalShield page. Individual results vary.</p>
+      </footer>
     </div>
   </main>
 
-  <footer class="text-center pb-10 pt-8 border-t border-white/10 mt-auto bg-[#07070a]">
-    <img src="https://powerup.wearetnv.com/tnv-logo-white.png" alt="Team NuVision" class="h-6 mx-auto mb-3 opacity-40" onerror="this.style.display='none'">
-    <p class="text-[11px] text-slate-500 font-medium tracking-wide uppercase generic-only">Independent Associate Site</p>
-    <p class="text-[11px] text-slate-500 font-medium tracking-wide uppercase affiliate-only hidden">
-      <span id="footer-name">Associate</span> · Independent Associate
-    </p>
-    <p class="text-[11px] text-slate-600 mt-1 max-w-xs mx-auto leading-relaxed generic-only">Not a corporate LegalShield page. Your next step is a conversation with the person who sent you here.</p>
-    <p class="text-[11px] text-slate-600 mt-1 max-w-xs mx-auto leading-relaxed affiliate-only hidden">Not a corporate LegalShield page. Your next step is a conversation with <span id="footer-name-inline">this associate</span>.</p>
-  </footer>
+  <div class="save-prompt hidden" id="save-prompt" role="region" aria-label="Share your contact info">
+    <p id="save-prompt-text">Contact saved! Share your info back?</p>
+    <div class="save-prompt-actions">
+      <button type="button" class="save-prompt-share" id="btn-prompt-share">Share yours</button>
+      <button type="button" class="save-prompt-later" id="btn-prompt-later">Maybe later</button>
+    </div>
+  </div>
 
-  <script>
-    const GET_AFFILIATE_URL = 'https://us-central1-activitytracker-e2b7a.cloudfunctions.net/getAffiliate';
+  <div class="sheet-backdrop hidden" id="share-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="share-title">Share your contact info</h2>
+        <button type="button" class="sheet-close" id="btn-close-share" aria-label="Close">&times;</button>
+      </div>
+      <p class="sheet-hint" id="share-hint">Send your details directly to this associate.</p>
 
-    function platinumPhotoUrl(data) {
-      if (!data || String(data.plan || '').toLowerCase() !== 'platinum') return '';
-      const url = String(data.photoUrl || '').trim();
-      return /^https:\/\//i.test(url) && url.length <= 2048 ? url : '';
-    }
+      <form id="share-form" novalidate>
+        <input class="hp-field" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-    function applyAssociateFace(data) {
-      const img = document.getElementById('associate-face');
-      const ping = document.getElementById('associate-ping');
-      if (!img) return;
-      const showPing = () => {
-        img.classList.add('hidden');
-        img.classList.remove('is-on');
-        img.removeAttribute('src');
-        if (ping) ping.classList.remove('hidden');
-      };
-      const showFace = () => {
-        img.classList.remove('hidden');
-        img.classList.add('is-on');
-        if (ping) ping.classList.add('hidden');
-      };
-      img.onload = null;
-      img.onerror = null;
-      const url = platinumPhotoUrl(data);
-      if (!url) {
-        showPing();
-        return;
-      }
-      showPing();
-      img.onload = showFace;
-      img.onerror = showPing;
-      img.src = url;
-      if (img.complete && img.naturalWidth) showFace();
-    }
+        <label for="share-name">Your name</label>
+        <input id="share-name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="Jordan Taylor">
 
-    function getQueryParam(name) {
-      return new URLSearchParams(window.location.search).get(name);
-    }
+        <label for="share-phone">Phone <span>(or email below)</span></label>
+        <input id="share-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="(555) 555-0142">
 
-    function viewerFirstName() {
-      const raw = String(getQueryParam('vName') || getQueryParam('first') || '').trim();
-      const clean = raw.replace(/[<>&"]/g, '').replace(/\s+/g, ' ').slice(0, 40);
-      if (!clean || !/^[A-Za-z][A-Za-z .'\-]{0,39}$/.test(clean)) return '';
-      return clean;
-    }
+        <label for="share-email">Email <span>(or phone above)</span></label>
+        <input id="share-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="jordan@example.com">
 
-    function applyViewerName() {
-      if (window.__tnvPaintViewerName) window.__tnvPaintViewerName();
-    }
+        <label for="share-note">Note <span>(optional)</span></label>
+        <textarea id="share-note" name="note" rows="3" maxlength="500" placeholder="Where we met or what you want to discuss"></textarea>
 
-    function sanitizeUsername(raw) {
-      if (!raw) return null;
-      let clean = String(raw).trim()
-        .replace(/^https?:\/\//i, '')
-        .replace(/\.legalshieldassociate\.com.*$/i, '')
-        .replace(/\/.*$/, '')
-        .replace(/\s+/g, '');
-      // Allow "." so LegalShield-style handles (d.kelly) still resolve. New
-      // Personal Links claims should be [a-z0-9_-] only.
-      if (!clean || !/^[a-zA-Z0-9][a-zA-Z0-9._\-]{0,63}$/.test(clean)) return null;
-      return clean;
-    }
+        <p class="share-error hidden" id="share-error" role="alert"></p>
+        <button type="submit" class="share-send" id="btn-share-submit">Send to associate</button>
+      </form>
 
-    function generateInitials(fullName) {
-      if (!fullName) return 'TN';
-      const parts = fullName.split(' ').filter(p => p.trim() !== '');
-      if (parts.length > 1) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-      return 'TN';
-    }
+      <div id="share-thanks" class="hidden">
+        <p class="thanks-text">Sent!</p>
+        <p class="sheet-hint" id="share-thanks-sub">Your contact details were emailed directly.</p>
+        <button type="button" class="share-send" id="btn-thanks-done">Done</button>
+      </div>
+    </div>
+  </div>
 
-    const HUB_SOCIAL_ICONS = {
-      instagram: 'fab fa-instagram',
-      facebook: 'fab fa-facebook-f',
-      linkedin: 'fab fa-linkedin-in',
-      youtube: 'fab fa-youtube',
-      tiktok: 'fab fa-tiktok',
-      x: 'fab fa-x-twitter',
-      website: 'fas fa-globe',
-      other: 'fas fa-link',
+  <script type="module">
+    import {
+      GET_AFFILIATE_URL,
+      sanitizeHandle,
+      planAllowsCard,
+      safePhotoUrl,
+      formatPhone,
+      telHref,
+      smsHref,
+      initials,
+      firstNameOf,
+      normalizeSocialLinks,
+      buildDoorModel,
+      buildVCard,
+      validateShareInput,
+    } from './card-core.mjs';
+
+    const svgIcon = (paths, cls = 'icon', size = 20) =>
+      '<svg class="' + cls + '" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + paths + '</svg>';
+
+    const DOOR_ICONS = {
+      opportunity: svgIcon('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2 .8 3.5 2.8 3.5 5.5"/>'),
+      breach: svgIcon('<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
+      app: svgIcon('<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>'),
+      will: svgIcon('<path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4"/><path d="M9 12h6M9 16h6"/>'),
+      student: svgIcon('<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.5"/><path d="M21.5 9.5V15"/>'),
+      professional: svgIcon('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>'),
+      parents: svgIcon('<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M14 20c0-2.5 1.8-4.5 4-4.5s3.5 1.8 3.5 4.5"/>'),
+      ids: svgIcon('<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><circle cx="12" cy="11" r="2.5"/>'),
+      reputation: svgIcon('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8.5 11l1.8 1.8 3.5-3.5"/>'),
+      advantage: svgIcon('<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5z"/><path d="M19 7l-2.5 6h5z"/>'),
+      legacy: svgIcon('<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v4.5"/><path d="M12 15h2"/>'),
+      ls: svgIcon('<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M4 15h16l-1.5 4.5h-13z"/>'),
+      eb: svgIcon('<circle cx="12" cy="7" r="3"/><path d="M6.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="4.5" cy="9" r="2"/><circle cx="19.5" cy="9" r="2"/>'),
+      realestate: svgIcon('<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>'),
+      'home-business': svgIcon('<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 13.5h5v6.5h-5z"/>'),
+      owners: svgIcon('<rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M9 8V5.5h6V8"/><path d="M3.5 13h17"/>'),
+      'small-business': svgIcon('<path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5c0 1.4 1.1 2.5 2.5 2.5S9 10.9 9 9.5c0 1.4 1.1 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.1 2.5 2.5 2.5S20 10.9 20 9.5"/><path d="M5.5 12v8h13v-8"/>'),
+      financial: svgIcon('<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M9 11h.01M12 11h.01M15 11h.01M9 14.5h.01M12 14.5h.01M15 14.5h.01M9 18h.01M12 18h.01M15 18h.01"/>'),
     };
 
-    function applyAvatar({ photoUrl, fullName, generic }) {
-      const wrap = document.getElementById('associate-avatar');
-      const img = document.getElementById('associate-photo');
-      const initials = document.getElementById('associate-initials');
-      const httpsPhoto = photoUrl && /^https:\/\//i.test(photoUrl);
+    const SOCIAL_ICONS = {
+      facebook: svgIcon('<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/>', 'icon', 17),
+      instagram: svgIcon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>', 'icon', 17),
+      linkedin: svgIcon('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>', 'icon', 17),
+      youtube: svgIcon('<rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/>', 'icon', 17),
+      website: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>', 'icon', 17),
+      tiktok: svgIcon('<path d="M14 4v10a3.5 3.5 0 1 1-2.5-3.35"/><path d="M14 6.5c1.2 1.7 3 2.5 5 2.5"/>', 'icon', 17),
+      x: svgIcon('<path d="M4 4l16 16M20 4L4 20"/>', 'icon', 17),
+      other: svgIcon('<path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.7 5.22"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.42-1.41"/>', 'icon', 17),
+    };
 
-      if (generic) {
-        wrap?.classList.remove('hidden');
-        initials.textContent = 'TN';
-        initials?.classList.remove('hidden');
-        img?.classList.add('hidden');
-        if (img) img.removeAttribute('src');
-        return;
-      }
+    const CHEVRON_DOWN = (cls, size) => svgIcon('<path d="M6 9l6 6 6-6"/>', cls, size);
+    const CHEVRON_RIGHT = svgIcon('<path d="M9 6l6 6-6 6"/>', 'door-arrow', 18);
 
-      if (!httpsPhoto) {
-        // Named hub with no face: identity is the name under the hero, not a monogram.
-        wrap?.classList.add('hidden');
-        img?.classList.add('hidden');
-        if (img) img.removeAttribute('src');
-        return;
-      }
+    const esc = (s) =>
+      String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-      wrap?.classList.remove('hidden');
-      initials.textContent = generateInitials(fullName);
-      initials?.classList.add('hidden');
-      if (img) {
-        img.src = photoUrl;
-        img.alt = fullName ? `${fullName} photo` : '';
-        img.classList.remove('hidden');
-        img.onerror = () => {
-          wrap?.classList.add('hidden');
-          img.classList.add('hidden');
-        };
-      }
+    let activeAffiliate = null;
+    let activeHandle = null;
+    let activeWebsiteUrl = '';
+
+    function showFallback() {
+      document.getElementById('loading-view').classList.add('hidden');
+      document.getElementById('card-view').classList.add('hidden');
+      document.getElementById('fallback-view').classList.remove('hidden');
+      document.title = 'Referral Required | LegalShield Independent Associate';
     }
 
-    function applyHubLinks(links) {
-      const wrap = document.getElementById('hub-social');
-      if (!wrap) return;
-      wrap.innerHTML = '';
-      wrap.classList.add('hidden');
-      wrap.classList.remove('flex');
-      const list = Array.isArray(links) ? links : [];
-      const seen = new Set();
-      list.forEach((item) => {
-        const url = String(item?.url || '').trim();
-        if (!/^https:\/\//i.test(url) || seen.has(url.toLowerCase())) return;
-        seen.add(url.toLowerCase());
-        const kind = HUB_SOCIAL_ICONS[item.kind] ? item.kind : 'website';
-        const label = String(item.label || 'Link').replace(/[<>]/g, '').slice(0, 40);
-        const a = document.createElement('a');
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.className = 'h-10 px-3.5 rounded-full border border-white/15 bg-white/5 text-white text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:border-white/30 hover:bg-white/10';
-        a.innerHTML = `<i class="${HUB_SOCIAL_ICONS[kind]}"></i><span></span>`;
-        a.querySelector('span').textContent = label;
-        wrap.appendChild(a);
-      });
-      if (wrap.childElementCount) {
-        wrap.classList.remove('hidden');
-        wrap.classList.add('flex');
-      }
-    }
+    function renderHero(affiliate, treatment) {
+      const slot = document.getElementById('hero-slot');
+      const name = affiliate.fullName || activeHandle;
+      const photo = safePhotoUrl(affiliate);
+      const init = initials(name);
 
-    function setDocTitle(name) {
-      document.title = name ? `${name} | Team NuVision` : 'Connect | Team NuVision';
-      const og = document.querySelector('meta[property="og:title"]');
-      if (og) og.setAttribute('content', document.title);
-    }
-
-    function cascadePersonalization(linkSlug) {
-      const vName = viewerFirstName();
-      document.querySelectorAll('.tnv-tree-link').forEach(a => {
-        const base = a.getAttribute('data-base');
-        if (!base) return;
-        const params = new URLSearchParams();
-        if (linkSlug) params.set('link', linkSlug);
-        const isParents = base.indexOf('://parents.wearetnv.com') !== -1;
-        if (vName && !isParents) params.set('vName', vName);
-        const queryStr = params.toString() ? `?${params.toString()}` : '';
-        a.href = `${base}${queryStr}`;
-      });
-    }
-
-    function setContact(phone, fullName) {
-      const targets = [
-        document.getElementById('associate-phone-link'),
-        document.getElementById('hero-phone'),
-        document.getElementById('associate-sms-link'),
-        document.getElementById('hero-sms'),
-      ];
-      targets.forEach((el) => el && el.classList.add('hidden'));
-      document.getElementById('hero-contact')?.classList.add('hidden');
-      if (!phone) return;
-
-      const body = encodeURIComponent(`Hi ${fullName}, I was looking at your page and have a question.`);
-      const telHref = `tel:${phone}`;
-      const smsHref = `sms:${phone}?body=${body}`;
-
-      [['associate-phone-link', telHref], ['hero-phone', telHref],
-       ['associate-sms-link', smsHref], ['hero-sms', smsHref]].forEach(([id, href]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.href = href;
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-      });
-      document.getElementById('hero-contact')?.classList.remove('hidden');
-      document.getElementById('hero-contact')?.classList.add('flex');
-    }
-
-    function applyGeneric() {
-      document.getElementById('associate-banner')?.classList.add('hidden');
-      document.querySelectorAll('.affiliate-only').forEach((el) => el.classList.add('hidden'));
-      document.querySelectorAll('.generic-only').forEach((el) => el.classList.remove('hidden'));
-      applyAssociateFace(null);
-      applyAvatar({ generic: true });
-      applyHubLinks(null);
-      setContact(null);
-      setDocTitle('');
-      document.body.style.paddingTop = '0px';
-      cascadePersonalization(null);
-      window.__tnvAffiliate = null;
-    }
-
-    // Connect Hub personalizes only for Platinum. Missing plan during
-    // migration must not grant a named hub or photo to Pro / Free.
-    function planAllowsHub(data) {
-      const plan = String(data.plan || data.tier || '').toLowerCase();
-      return plan === 'platinum';
-    }
-
-    function applyAffiliate(data, linkSlug) {
-      if (!planAllowsHub(data)) {
-        applyGeneric();
-        return;
-      }
-      const fullName = data.fullName || linkSlug;
-      document.querySelectorAll('.affiliate-only').forEach((el) => el.classList.remove('hidden'));
-      document.querySelectorAll('.generic-only').forEach((el) => el.classList.add('hidden'));
-
-      const nameEl = document.getElementById('associate-name');
-      const hubNameEl = document.getElementById('hub-name');
-      const footerNameEl = document.getElementById('footer-name');
-      const footerInlineEl = document.getElementById('footer-name-inline');
-      if (nameEl) nameEl.textContent = fullName;
-      if (hubNameEl) hubNameEl.textContent = fullName;
-      if (footerNameEl) footerNameEl.textContent = fullName;
-      if (footerInlineEl) footerInlineEl.textContent = fullName;
-      applyAvatar({ photoUrl: data.photoUrl || null, fullName });
-      applyAssociateFace(data);
-      applyHubLinks(data.hubLinks);
-      setContact(data.phone, fullName);
-      setDocTitle(fullName);
-
-      const banner = document.getElementById('associate-banner');
-      if (banner && data.phone) {
-        banner.classList.remove('hidden');
-        setTimeout(() => {
-          document.body.style.paddingTop = `${banner.offsetHeight}px`;
-        }, 40);
+      if (treatment === 'circle') {
+        slot.innerHTML =
+          '<div class="hero-circle">' +
+            '<div class="hero-circle-photo' + (photo ? ' has-photo' : '') + '">' +
+              '<div class="hero-initials" aria-hidden="true">' + esc(init) + '</div>' +
+              (photo ? '<img class="hero-photo" src="' + esc(photo) + '" alt="' + esc(name) + '">' : '') +
+            '</div>' +
+            '<div class="hero-circle-text">' +
+              '<h1>' + esc(name) + '</h1>' +
+              '<span class="rule" aria-hidden="true"></span>' +
+              '<p class="subtitle">LegalShield Independent Associate</p>' +
+            '</div>' +
+          '</div>';
       } else {
-        banner?.classList.add('hidden');
-        document.body.style.paddingTop = '0px';
+        slot.innerHTML =
+          '<div class="hero' + (photo ? ' has-photo' : '') + '">' +
+            '<div class="hero-initials" aria-hidden="true">' + esc(init) + '</div>' +
+            (photo ? '<img class="hero-photo" src="' + esc(photo) + '" alt="' + esc(name) + '">' : '') +
+            '<div class="hero-fade" aria-hidden="true"></div>' +
+            '<div class="hero-scrim">' +
+              '<h1>' + esc(name) + '</h1>' +
+              '<span class="rule" aria-hidden="true"></span>' +
+              '<p class="subtitle">LegalShield Independent Associate</p>' +
+            '</div>' +
+          '</div>';
       }
 
-      cascadePersonalization(linkSlug);
-      window.__tnvAffiliate = { ...data, linkSlug };
+      const img = slot.querySelector('.hero-photo');
+      if (img) {
+        img.addEventListener('error', () => {
+          const wrap = img.parentElement;
+          if (wrap) wrap.classList.remove('has-photo');
+          img.remove();
+        });
+      }
     }
 
-    function bindPathChips() {
-      const chips = document.querySelectorAll('.path-chip');
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const filter = chip.getAttribute('data-filter') || 'all';
-          document.body.setAttribute('data-path', filter);
-          chips.forEach((c) => {
-            const on = c.getAttribute('data-filter') === filter;
-            c.classList.toggle('is-on', on);
-            c.classList.toggle('is-off', !on);
+    function renderQuickActions(affiliate) {
+      const row = document.getElementById('quick-actions');
+      const first = firstNameOf(affiliate.fullName);
+      const items = [];
+      const tel = telHref(affiliate.phone);
+      const sms = smsHref(affiliate.phone, first);
+      const mail = affiliate.email ? 'mailto:' + encodeURIComponent(affiliate.email) : '';
+
+      if (tel) items.push('<a class="secondary" href="' + esc(tel) + '">Call</a>');
+      if (sms) items.push('<a class="secondary" href="' + esc(sms) + '">Text</a>');
+      if (mail) items.push('<a class="secondary" href="' + esc(mail) + '">Email</a>');
+
+      row.classList.remove('one-col', 'two-col', 'hidden');
+      if (items.length === 0) {
+        row.classList.add('hidden');
+        return;
+      }
+      if (items.length === 1) row.classList.add('one-col');
+      else if (items.length === 2) row.classList.add('two-col');
+      row.innerHTML = items.join('');
+    }
+
+    function doorHtml(door, extraClass) {
+      const icon = DOOR_ICONS[door.icon] || DOOR_ICONS.opportunity;
+      return (
+        '<a class="door ' + extraClass + '" href="' + esc(door.href) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="door-icon">' + icon + '</span>' +
+          '<span class="door-copy">' +
+            '<span class="door-title">' + esc(door.label) + '</span>' +
+            '<span class="door-sub">' + esc(door.sublabel) + '</span>' +
+          '</span>' +
+          CHEVRON_RIGHT +
+        '</a>'
+      );
+    }
+
+    function renderDoors(affiliate) {
+      const section = document.getElementById('doors-section');
+      const model = buildDoorModel(affiliate.corporateUsername);
+      const featuredHtml = model.featured.map((d) => doorHtml(d, '')).join('');
+      const catsHtml = model.groups
+        .map(
+          (g) =>
+            '<div class="cat-group" data-group="' + esc(g.id) + '" data-open="false">' +
+              '<button type="button" class="cat-trigger" data-cat-toggle aria-expanded="false" aria-controls="cat-' + esc(g.id) + '">' +
+                '<span>' + esc(g.label) + '</span>' +
+                '<span class="cat-meta"><span class="cat-count">' + g.doors.length + '</span>' + CHEVRON_DOWN('cat-chevron', 16) + '</span>' +
+              '</button>' +
+              '<div class="cat-list" id="cat-' + esc(g.id) + '">' +
+                g.doors.map((d) => doorHtml(d, 'door-listed')).join('') +
+              '</div>' +
+            '</div>'
+        )
+        .join('');
+
+      section.innerHTML =
+        featuredHtml +
+        '<details class="more-doors" id="more-doors-drawer">' +
+          '<summary class="more-doors-summary">' +
+            '<span>More resources</span>' +
+            '<span class="more-doors-meta">' +
+              '<span class="more-doors-count">' + model.moreCount + ' more</span>' +
+              CHEVRON_DOWN('more-doors-chevron', 18) +
+            '</span>' +
+          '</summary>' +
+          '<div class="more-doors-body" data-cat-accordion>' + catsHtml + '</div>' +
+        '</details>';
+
+      const accordion = section.querySelector('[data-cat-accordion]');
+      const drawer = section.querySelector('#more-doors-drawer');
+      if (accordion) {
+        const setOpen = (group, open) => {
+          group.setAttribute('data-open', open ? 'true' : 'false');
+          const btn = group.querySelector('[data-cat-toggle]');
+          if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        const closeAll = () => accordion.querySelectorAll('.cat-group').forEach((g) => setOpen(g, false));
+        accordion.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cat-toggle]');
+          if (!btn) return;
+          const group = btn.closest('.cat-group');
+          const willOpen = group.getAttribute('data-open') !== 'true';
+          closeAll();
+          if (willOpen) setOpen(group, true);
+        });
+        if (drawer) {
+          drawer.addEventListener('toggle', () => {
+            if (!drawer.open) closeAll();
           });
-          window.scrollTo({ top: document.getElementById('path-bar')?.offsetTop || 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function renderDetailsAndSocials(affiliate) {
+      const socials = normalizeSocialLinks(affiliate.hubLinks);
+      const websiteLink = socials.find((s) => s.kind === 'website');
+      activeWebsiteUrl = websiteLink ? websiteLink.url : '';
+
+      const detailsEl = document.getElementById('details-list');
+      const rows = [];
+      if (affiliate.phone) {
+        const pretty = formatPhone(affiliate.phone);
+        rows.push(
+          '<li>' +
+            '<span class="detail-label">Phone</span>' +
+            '<span class="detail-value">' +
+              '<a href="' + esc(telHref(affiliate.phone)) + '">' + esc(pretty) + '</a>' +
+              '<button type="button" class="copy-btn" data-copy="' + esc(pretty) + '">Copy</button>' +
+            '</span>' +
+          '</li>'
+        );
+      }
+      if (affiliate.email) {
+        rows.push(
+          '<li>' +
+            '<span class="detail-label">Email</span>' +
+            '<span class="detail-value"><a href="mailto:' + esc(affiliate.email) + '">' + esc(affiliate.email) + '</a></span>' +
+          '</li>'
+        );
+      }
+      if (websiteLink) {
+        let host = websiteLink.url;
+        try {
+          host = new URL(websiteLink.url).hostname.replace(/^www\./i, '');
+        } catch {}
+        rows.push(
+          '<li>' +
+            '<span class="detail-label">Website</span>' +
+            '<span class="detail-value"><a href="' + esc(websiteLink.url) + '" target="_blank" rel="noopener noreferrer">' + esc(host) + '</a></span>' +
+          '</li>'
+        );
+      }
+      if (rows.length) {
+        detailsEl.innerHTML = rows.join('');
+        detailsEl.classList.remove('hidden');
+      } else {
+        detailsEl.classList.add('hidden');
+      }
+
+      detailsEl.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy') || '';
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {}
+          const old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = old;
+          }, 1600);
         });
       });
+
+      const socialsEl = document.getElementById('socials-list');
+      if (socials.length) {
+        socialsEl.innerHTML = socials
+          .map((item) => {
+            const icon = SOCIAL_ICONS[item.kind] || SOCIAL_ICONS.other;
+            return (
+              '<a class="social-pill" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+                icon +
+                '<span>' + esc(item.label) + '</span>' +
+              '</a>'
+            );
+          })
+          .join('');
+        socialsEl.classList.remove('hidden');
+      } else {
+        socialsEl.classList.add('hidden');
+      }
     }
 
-    async function loadAffiliate() {
-      applyViewerName();
-      bindPathChips();
-      const demo = getQueryParam('demo');
+    function openShareSheet() {
+      document.getElementById('save-prompt').classList.add('hidden');
+      document.getElementById('share-error').classList.add('hidden');
+      document.getElementById('share-form').classList.remove('hidden');
+      document.getElementById('share-thanks').classList.add('hidden');
+      document.getElementById('share-backdrop').classList.remove('hidden');
+      const nameInput = document.getElementById('share-name');
+      if (nameInput) nameInput.focus();
+    }
 
-      if (demo === 'affiliate' || demo === 'named') {
-        applyAffiliate({
-          found: true, fullName: 'Herman Davis', phone: '5551234567',
-          corporateUsername: 'hermandavis', status: 'active', plan: 'platinum',
-          hubLinks: [
-            { kind: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/therealtnv/' },
-            { kind: 'website', label: 'Website', url: 'https://culture.wearetnv.com' },
-          ],
-        }, 'hermandavis');
-        return;
-      }
-      if (demo === 'photo') {
-        applyAffiliate({
-          found: true, fullName: 'Herman Davis', phone: '5551234567',
-          corporateUsername: 'hermandavis', status: 'active', plan: 'platinum',
-          photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=512&h=512&q=80',
-          hubLinks: [
-            { kind: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/therealtnv/' },
-            { kind: 'website', label: 'Website', url: 'https://culture.wearetnv.com' },
-          ],
-        }, 'hermandavis');
-        return;
-      }
-      if (demo === 'pro') {
-        applyAffiliate({
-          found: true, fullName: 'Herman Davis', phone: '5551234567',
-          corporateUsername: 'hermandavis', status: 'active', plan: 'pro',
-        }, 'hermandavis');
-        return;
-      }
-      if (demo === 'guest') { applyGeneric(); return; }
+    function closeShareSheet() {
+      document.getElementById('share-backdrop').classList.add('hidden');
+    }
 
-      const slug = sanitizeUsername(
-        getQueryParam('link') || getQueryParam('ref') || getQueryParam('affiliate')
+    function triggerVCardDownload() {
+      if (!activeAffiliate) return;
+      const cardUrl = window.location.origin + '/?link=' + encodeURIComponent(activeHandle);
+      const vcf = buildVCard(activeAffiliate, cardUrl, activeWebsiteUrl);
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = activeHandle.replace(/[^a-zA-Z0-9_-]/g, '_') + '.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+
+      const first = firstNameOf(activeAffiliate.fullName);
+      document.getElementById('save-prompt-text').textContent = first
+        ? 'Contact saved! Share your info with ' + first + '?'
+        : 'Contact saved! Share your info back?';
+      document.getElementById('save-prompt').classList.remove('hidden');
+    }
+
+    function bindInteractions() {
+      document.getElementById('btn-save-contact').addEventListener('click', triggerVCardDownload);
+      document.getElementById('btn-open-share').addEventListener('click', openShareSheet);
+      document.getElementById('btn-prompt-share').addEventListener('click', openShareSheet);
+      document.getElementById('btn-prompt-later').addEventListener('click', () => {
+        document.getElementById('save-prompt').classList.add('hidden');
+      });
+      document.getElementById('btn-close-share').addEventListener('click', closeShareSheet);
+      document.getElementById('btn-thanks-done').addEventListener('click', closeShareSheet);
+      document.getElementById('share-backdrop').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeShareSheet();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeShareSheet();
+      });
+
+      const form = document.getElementById('share-form');
+      const errEl = document.getElementById('share-error');
+      const submitBtn = document.getElementById('btn-share-submit');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+
+        const fd = new FormData(form);
+        const payload = {
+          handle: activeHandle,
+          name: String(fd.get('name') || '').trim(),
+          phone: String(fd.get('phone') || '').trim(),
+          email: String(fd.get('email') || '').trim(),
+          note: String(fd.get('note') || '').trim(),
+          company_url: String(fd.get('company_url') || '').trim(),
+        };
+
+        const check = validateShareInput(payload);
+        if (!check.ok) {
+          errEl.textContent = 'Please enter your name and either a phone number or email address.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        try {
+          const res = await fetch('/api/share-contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Unable to send right now.');
+          }
+          form.reset();
+          form.classList.add('hidden');
+          const first = firstNameOf(activeAffiliate && activeAffiliate.fullName);
+          document.getElementById('share-thanks-sub').textContent = first
+            ? 'Your contact details were emailed directly to ' + first + '.'
+            : 'Your contact details were emailed directly.';
+          document.getElementById('share-thanks').classList.remove('hidden');
+        } catch (err) {
+          errEl.textContent =
+            err && err.message === 'email_not_configured'
+              ? 'Email delivery is being finished. Use Call, Text, or Email on the card for now.'
+              : 'Could not send right now. Please try again or reach out directly.';
+          errEl.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send to associate';
+        }
+      });
+    }
+
+    function renderCard(affiliate, handle, treatment) {
+      activeAffiliate = affiliate;
+      activeHandle = handle;
+
+      const name = String(affiliate.fullName || handle).trim();
+      const first = firstNameOf(name);
+      document.title = name + ', LegalShield Independent Associate';
+      document.getElementById('footer-associate').textContent =
+        name + ', LegalShield Independent Associate';
+      document.getElementById('share-hint').textContent = first
+        ? 'Your details go straight to ' + first + ' by email.'
+        : 'Your details go straight to this associate by email.';
+
+      renderHero(affiliate, treatment);
+      renderQuickActions(affiliate);
+      renderDoors(affiliate);
+      renderDetailsAndSocials(affiliate);
+
+      document.getElementById('loading-view').classList.add('hidden');
+      document.getElementById('fallback-view').classList.add('hidden');
+      document.getElementById('card-view').classList.remove('hidden');
+    }
+
+    async function init() {
+      bindInteractions();
+      const params = new URLSearchParams(window.location.search);
+      const treatment = params.get('treatment') === 'circle' ? 'circle' : 'hero-fade';
+      const handle = sanitizeHandle(
+        params.get('link') || params.get('ref') || params.get('affiliate')
       );
-      if (!slug) { applyGeneric(); return; }
 
-      cascadePersonalization(slug);
+      if (!handle) {
+        showFallback();
+        return;
+      }
 
       try {
-        const res = await fetch(`${GET_AFFILIATE_URL}?username=${encodeURIComponent(slug)}`);
+        const res = await fetch(
+          GET_AFFILIATE_URL + '?username=' + encodeURIComponent(handle)
+        );
         const data = res.ok ? await res.json() : null;
-        if (data && data.found && data.status === 'active' && planAllowsHub(data)) {
-          applyAffiliate(data, slug);
-        } else {
-          applyGeneric();
+        if (!planAllowsCard(data)) {
+          showFallback();
+          return;
         }
-      } catch (e) {
-        console.error('getAffiliate failed', e);
-        applyGeneric();
+        renderCard(data, handle, treatment);
+      } catch {
+        showFallback();
       }
     }
 
-    window.addEventListener('resize', () => {
-      const banner = document.getElementById('associate-banner');
-      if (banner && !banner.classList.contains('hidden')) {
-        document.body.style.paddingTop = `${banner.offsetHeight}px`;
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', loadAffiliate);
+    init();
   </script>
 </body>
 </html>
