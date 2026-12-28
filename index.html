@@ -37,7 +37,7 @@
     .hero-circle-text .subtitle{margin:4px 0 0;color:#3d4a63;font-size:14px;font-weight:600}
 
     /* Primary Actions */
-    .actions{display:grid;gap:10px;margin:18px 0 22px}
+    .actions{display:grid;gap:10px;margin:18px 0 16px}
     .actions a,.actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:0}
     .actions .primary{min-height:52px;font-size:17px;font-weight:700;background:#e07b2a;color:#10244a}
     .share-open{width:100%;background:#10244a;color:#f7f2e9;font-size:15px}
@@ -98,7 +98,7 @@
     .copy-btn{appearance:none;border:1px solid #d6cdbc;background:#fffdf9;color:#10244a;font:inherit;font-size:12px;font-weight:600;min-height:36px;padding:6px 10px;border-radius:10px;cursor:pointer;flex-shrink:0}
 
     /* Social & Website Pills (from Personal Links hubLinks) */
-    .socials{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .socials{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
     .social-pill{flex:1 1 calc(50% - 4px);min-width:120px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid #d6cdbc;background:#fffdf9;color:#10244a;font-size:13px;font-weight:600;text-decoration:none;text-align:center}
     .social-pill .icon{width:17px;height:17px;flex:none}
 
@@ -170,11 +170,11 @@
         <div class="quick-row" id="quick-actions"></div>
       </div>
 
+      <div class="socials hidden" id="socials-list" aria-label="Social and website links"></div>
+
       <section class="doors" id="doors-section" aria-label="LegalShield Resources"></section>
 
       <ul class="details hidden" id="details-list"></ul>
-
-      <div class="socials hidden" id="socials-list" aria-label="Social and website links"></div>
 
       <footer class="card-footer">
         <p class="footer-strong" id="footer-associate"></p>
@@ -378,7 +378,7 @@
     function doorHtml(door, extraClass) {
       const icon = DOOR_ICONS[door.icon] || DOOR_ICONS.opportunity;
       return (
-        '<a class="door ' + extraClass + '" href="' + esc(door.href) + '" target="_blank" rel="noopener noreferrer">' +
+        '<a class="door ' + extraClass + '" href="' + esc(door.href) + '">' +
           '<span class="door-icon">' + icon + '</span>' +
           '<span class="door-copy">' +
             '<span class="door-title">' + esc(door.label) + '</span>' +
@@ -391,7 +391,7 @@
 
     function renderDoors(affiliate) {
       const section = document.getElementById('doors-section');
-      const model = buildDoorModel(affiliate.corporateUsername);
+      const model = buildDoorModel(affiliate.corporateUsername, activeHandle);
       const featuredHtml = model.featured.map((d) => doorHtml(d, '')).join('');
       const catsHtml = model.groups
         .map(

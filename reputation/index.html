@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reputation | LegalShield Independent Associate</title>
+<style>
+    :root {
+      --fc-ground: #ece6da;
+      --fc-surface: #f7f2e9;
+      --fc-elevated: #fffdf9;
+      --fc-border: #e0d7c7;
+      --fc-ink: #10244a;
+      --fc-ink-soft: #3d4a63;
+      --fc-ink-muted: #556178;
+      --fc-cta: #e07b2a;
+      --fc-cta-hover: #cf6d1f;
+      --fc-accent-text: #9a4b10;
+      --fc-accent-bg: #f6e7d6;
+      --fc-ok-bg: #e7f3ec;
+      --fc-ok-ink: #155936;
+      --fc-warn-bg: #fbeee2;
+      --fc-warn-ink: #8c3d0d;
+      --fc-danger-bg: #fceae8;
+      --fc-danger-ink: #8f221b;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    .hidden { display: none !important; }
+
+    .door-page {
+      background: var(--fc-ground);
+      color: var(--fc-ink);
+      min-height: 100%;
+      padding: 0 0 40px;
+    }
+
+    .door-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 242, 233, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--fc-border);
+      padding: 12px 18px;
+    }
+
+    .door-topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+
+    .door-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fc-accent-text);
+      background: var(--fc-accent-bg);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .door-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .door-card {
+      background: var(--fc-surface);
+      border: 1px solid var(--fc-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px rgba(16, 36, 74, 0.07);
+    }
+
+    .door-eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fc-accent-text);
+    }
+
+    .door-problem {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--fc-ink-soft);
+      line-height: 1.5;
+    }
+
+    .door-h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.5vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--fc-ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      .door-h1 {
+        font-size: 26px;
+        line-height: 1.16;
+      }
+
+      .door-card {
+        padding: 20px 18px;
+      }
+    }
+
+    .door-lead {
+      margin: 0 0 20px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--fc-ink-soft);
+    }
+
+    .door-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--fc-cta);
+      color: var(--fc-ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      border: 2px solid var(--fc-cta);
+      box-shadow: 0 8px 20px rgba(224, 123, 42, 0.25);
+      transition: background 0.18s var(--ease-out), transform 0.15s var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .door-cta:hover {
+        background: var(--fc-cta-hover);
+        border-color: var(--fc-cta-hover);
+        transform: translateY(-1px);
+      }
+    }
+
+    .door-cta-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--fc-ink-muted);
+      text-align: center;
+    }
+
+    /* Deep Navy Video Plate */
+    .video-plate {
+      background: var(--fc-ink);
+      color: #f7f2e9;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 34px rgba(16, 36, 74, 0.18);
+    }
+
+    .video-plate .door-eyebrow {
+      color: #f4b27a;
+    }
+
+    .video-plate h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.2;
+      color: #fffdf9;
+    }
+
+    .video-plate p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: #d6dfee;
+      line-height: 1.55;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #09142b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Editorial Sections */
+    .section-h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--fc-ink);
+    }
+
+    .section-copy {
+      margin: 0 0 16px;
+      font-size: 16px;
+      color: var(--fc-ink-soft);
+      line-height: 1.6;
+    }
+
+    .fact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fact-item {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .fact-num {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--fc-ink);
+      color: #f7f2e9;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fact-body h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--fc-ink);
+    }
+
+    .fact-body p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--fc-ink-soft);
+      line-height: 1.55;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+
+    .stat-box {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 16px 14px;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--fc-ink);
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--fc-ink-soft);
+      margin: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .info-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fffdf9;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Interactive 60-Second Self-Check (Door 2) */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fc-accent-text);
+      margin-bottom: 12px;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-row {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fc-ink);
+      line-height: 1.45;
+    }
+
+    .quiz-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .q-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--fc-border);
+      background: var(--fc-surface);
+      color: var(--fc-ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-btn.selected {
+      background: var(--fc-ink);
+      border-color: var(--fc-ink);
+      color: #f7f2e9;
+    }
+
+    .quiz-result {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--fc-warn-bg);
+      border: 1px solid #e7c29f;
+      color: var(--fc-ink);
+    }
+
+    .quiz-result h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .quiz-result p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--fc-ink-soft);
+    }
+
+    /* Interactive Score Explorer (Door 2) */
+    .score-card {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .score-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .score-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--fc-ink);
+      line-height: 1;
+    }
+
+    .score-band {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--fc-accent-bg);
+      color: var(--fc-accent-text);
+    }
+
+    .score-slider {
+      width: 100%;
+      accent-color: var(--fc-cta);
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .band-chip {
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 8px;
+      background: var(--fc-surface);
+      border: 1px solid var(--fc-border);
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--fc-ink-soft);
+    }
+
+    .band-chip strong {
+      display: block;
+      color: var(--fc-ink);
+      font-size: 11px;
+    }
+
+    /* Expandable Flagged Items */
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .flag-box {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .flag-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fc-ink);
+    }
+
+    .flag-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--fc-ink-soft);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Final CTA & Compliance Footer */
+    .final-cta-card {
+      background: var(--fc-ink);
+      color: #f7f2e9;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: left;
+    }
+
+    .final-cta-card h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1.18;
+      color: #fffdf9;
+    }
+
+    .final-cta-card p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: #d6dfee;
+    }
+
+    .final-cta-card .door-cta-note {
+      color: #c7d3e8;
+    }
+
+    .bottom-return {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .door-footer {
+      border-top: 1px solid var(--fc-border);
+      padding-top: 18px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--fc-ink-muted);
+    }
+
+    .door-footer p {
+      margin: 0 0 10px;
+    }
+
+    .door-footer strong {
+      color: var(--fc-ink);
+    }
+    /* Back to card: the same link the existing live doors use, in the page's navy for contrast on the light bar. */
+    .back-card { display: inline-flex; align-items: center; min-height: 44px; color: #10244a; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .back-card:hover { text-decoration: underline; }
+    .back-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: #10244a; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+</style>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style><style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<style id="fc-audit-fixes">#quiz-reset{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}.score-slider{min-height:44px}</style>
+<style id="fc-audit-360">@media (max-width:380px){.door-topbar{padding-left:12px;padding-right:12px}.door-topbar-inner{gap:8px}.door-tag{letter-spacing:0.04em;padding:6px 8px;font-size:10px}}</style>
+<style id="fc-input-zoom">input, select, textarea { font-size: 16px; }</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+<body class="hl-shell hl-door-reputation" data-door-slug="reputation" data-ls-default-path="/identity">
+
+<main id="view-reputation" class="door-page" aria-label="IDShield Reputation standalone door preview">
+  <div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="door-wrap">
+    <section class="door-card">
+      <p class="door-eyebrow">Online Reputation &amp; Privacy</p>
+      <p class="door-problem">Employers, clients, and leaders search your name on Google before they ever call you back.</p>
+      <h1 class="door-h1">Clean Up What Strangers Find When They Search You.</h1>
+      <p class="door-lead">Old posts, data brokers, and public records can hurt a job offer or client deal. See how IDShield helps you spot and clean up risky items online.</p>
+      <a class="door-cta js-cta-link" href="#" data-ls-path="/identity">Start My Reputation Scan</a>
+      <p class="door-cta-note">Opens your independent associate enrollment page. Weekly scans and 90-day privacy checks included with IDShield.</p>
+      <div class="fc-cta-stack" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Get Your Reputation Plan</a></div>
+    </section>
+    <section class="door-card">
+      <p class="door-eyebrow">Why People Say No</p>
+      <h2 class="section-h2">Your name is searched before you enter the room</h2>
+      <p class="section-copy">Most people never hear that an old photo or angry post was the reason the phone stopped ringing.</p>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val">85%</div>
+          <p class="stat-label">of employers screen candidates online before reaching out.</p>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">73%</div>
+          <p class="stat-label">of hiring managers have passed on a candidate over social media.</p>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">93%</div>
+          <p class="stat-label">of consumers say online reviews and reputation affect buying choices.</p>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">47%</div>
+          <p class="stat-label">of employers and partners now use AI to scan social profiles.</p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:12px; color:var(--fc-ink-muted);">Sources cited on live briefing: CareerBuilder hiring-manager surveys and hiring research. Common reasons employers pass include inappropriate photos or videos (39 to 40%), drinking or drug posts (36 to 38%), discriminatory comments (31 to 32%), and bad-mouthing a former job (25 to 30%).</p>
+    </section>
+    <section class="video-plate">
+      <p class="door-eyebrow">Watch How It Works</p>
+      <h2>IDShield Reputation &amp; Privacy Overview</h2>
+      <p>See how weekly social scans and 90-day data broker removal work together to keep your name clean.</p>
+      <div class="video-frame">
+        <iframe
+          src="https://player.vimeo.com/video/1003682279"
+          title="IDShield reputation and privacy overview"
+          allow="autoplay; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          loading="lazy"></iframe>
+      </div>
+    </section>
+    <section class="door-card">
+      <p class="door-eyebrow">Simple 4-Step Setup</p>
+      <h2 class="section-h2">Connect. Review. You choose what comes down.</h2>
+      <p class="section-copy">IDShield never posts for you and never deletes anything without your say-so.</p>
+      <ol class="fact-list">
+        <li class="fact-item">
+          <span class="fact-num">1</span>
+          <div class="fact-body">
+            <h3>Connect your accounts</h3>
+            <p>Pick the public accounts you want checked: Facebook, Instagram, TikTok, and X.</p>
+          </div>
+        </li>
+        <li class="fact-item">
+          <span class="fact-num">2</span>
+          <div class="fact-body">
+            <h3>AI scans old posts and photos</h3>
+            <p>Text and image scans flag posts that could hurt a background check or first impression.</p>
+          </div>
+        </li>
+        <li class="fact-item">
+          <span class="fact-num">3</span>
+          <div class="fact-body">
+            <h3>You review and remove what you want</h3>
+            <p>Nothing gets deleted automatically. You look at each flag and decide what stays or goes.</p>
+          </div>
+        </li>
+        <li class="fact-item">
+          <span class="fact-num">4</span>
+          <div class="fact-body">
+            <h3>Weekly scans plus 90-day Privacy Check</h3>
+            <p>Your 0 to 800 score updates every 7 days, and Privacy Check helps pull your address and phone off broker sites every 90 days.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="door-card">
+      <p class="door-eyebrow">What The Scan Checks</p>
+      <h2 class="section-h2">Built for real background screens</h2>
+      <p class="section-copy">The scan checks public items that hurt trust. It does not read private messages or police your politics.</p>
+      <div class="flag-grid">
+        <div class="flag-box">
+          <h3>Photos and video</h3>
+          <ul>
+            <li>Nudity or suggestive poses</li>
+            <li>Violence or weapons</li>
+            <li>Drugs, alcohol, or tobacco</li>
+            <li>Hate symbols</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <h3>Text posts</h3>
+          <ul>
+            <li>Swearing and toxic comments</li>
+            <li>Harsh or derogatory language</li>
+            <li>Inflammatory posts about people or groups</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="door-card">
+      <p class="door-eyebrow">60-Second Self-Check</p>
+      <h2 class="section-h2">Could your name cost you an offer?</h2>
+      <p class="section-copy">Tap Yes or No below. Everything stays on your phone and is never stored or sent anywhere.</p>
+      <div class="quiz-progress">
+        <span id="quiz-count">0 of 8 answered</span>
+        <button type="button" id="quiz-reset" style="background:none;border:0;color:var(--fc-accent-text);font-weight:700;font-size:13px;cursor:pointer;text-decoration:underline;">Reset</button>
+      </div>
+      <div class="quiz-list" id="quiz-list"></div>
+      <div class="quiz-result hidden" id="quiz-result">
+        <h3 id="quiz-result-title"></h3>
+        <p id="quiz-result-body"></p>
+      </div>
+    </section>
+    <section class="door-card">
+      <p class="door-eyebrow">Reputation Score (0 to 800)</p>
+      <h2 class="section-h2">See what your score tracks</h2>
+      <p class="section-copy">Drag the slider to see how IDShield ranks online risk from flagged posts, photos, and search results.</p>
+      <div class="score-card">
+        <div class="score-head">
+          <span class="score-num" id="score-val">420</span>
+          <span class="score-band" id="score-band">Needs work</span>
+        </div>
+        <input type="range" id="score-slider" class="score-slider" min="0" max="800" value="420" aria-label="Example reputation score from 0 to 800" />
+        <p id="score-note" style="margin:8px 0 0; font-size:14px; color:var(--fc-ink-soft);">You are close. A weekly scan catches what is left.</p>
+        <div class="band-grid">
+          <div class="band-chip"><strong>Severe</strong>0 to 199</div>
+          <div class="band-chip"><strong>At risk</strong>200 to 399</div>
+          <div class="band-chip"><strong>Needs work</strong>400 to 549</div>
+          <div class="band-chip"><strong>Solid</strong>550 to 699</div>
+          <div class="band-chip"><strong>Strong</strong>700 to 800</div>
+        </div>
+      </div>
+    </section>
+    <section class="final-cta-card">
+      <h2>Move forward with a name you can stand behind</h2>
+      <p>Start your reputation scan, review flags, and pull your home details off data-broker sites with IDShield.</p>
+      <a class="door-cta js-cta-link" href="#" data-ls-path="/identity">Start My Reputation Scan</a>
+      <p class="door-cta-note">No extra forms here. Goes straight to official plan selection.</p>
+    </section>
+
+    <div class="bottom-return">
+      <a class="back-secondary" href="/" data-hl-back>Back to your associate's card</a>
+    </div>
+
+    <section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Get Your IDShield Reputation Options</h2>
+  <p class="hl-form-sub">Your quiz and score details carry over automatically when you submit below.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+
+<footer class="door-footer">
+      <p>Your Associate, LegalShield Independent Associate. Shared via Field Card. Individual results vary.</p>
+      <p><strong>Independent Associate with PPLSI.</strong> This page is shared by an independent associate with Pre-Paid Legal Services, Inc. (PPLSI) for informational purposes and is not an official corporate website.</p>
+      <p>IDShield is a product of Pre-Paid Legal Services, Inc. ("PPLSI") and provides access to identity theft protection and restoration services. IDShield plans are available at individual or family rates. A family plan covers the named member, named member's spouse or domestic partner, and eligible dependent children. Consultation and restoration services are available for eligible dependent children ages 18 to 26 who permanently reside in the same residence as the named member. Some services provided under the plan by third-party providers are subject to change without notice. All Licensed Private Investigators are licensed in the state of Oklahoma. An Identity Fraud Protection Plan ("Plan") is issued through a nationally recognized carrier. PPLSI is not an insurance carrier. See a Plan for complete terms, coverage, conditions, limitations, and family members who are eligible under the Plan.</p>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var questions = [
+    { text: 'Have you searched your own name on Google in the last 90 days?', riskOn: 'no' },
+    { text: 'Are any of your social profiles public (Facebook, Instagram, TikTok, or X)?', riskOn: 'yes' },
+    { text: 'Do you still have party, night-out, or tagged photos online?', riskOn: 'yes' },
+    { text: 'Have you posted while angry about a job, school, or coworker?', riskOn: 'yes' },
+    { text: 'Have you opted your name off people-search or data-broker sites?', riskOn: 'no' },
+    { text: 'Are you applying for jobs, internships, or school in the next 12 months?', riskOn: 'yes' },
+    { text: 'Do coworkers, clients, or congregation members follow your personal social accounts?', riskOn: 'yes' },
+    { text: 'Is your work tied to trust, such as coaching, ministry, consulting, or sales?', riskOn: 'yes' }
+  ];
+  var answers = {};
+  var list = document.getElementById('quiz-list');
+  var count = document.getElementById('quiz-count');
+  var reset = document.getElementById('quiz-reset');
+  var result = document.getElementById('quiz-result');
+  var resultTitle = document.getElementById('quiz-result-title');
+  var resultBody = document.getElementById('quiz-result-body');
+
+  function renderQuiz() {
+    if (!list) return;
+    list.textContent = '';
+    var answered = 0;
+    var risk = 0;
+    questions.forEach(function (item, idx) {
+      var val = answers[idx];
+      if (val) {
+        answered += 1;
+        if (val === item.riskOn) risk += 1;
+      }
+      var row = document.createElement('div');
+      row.className = 'quiz-row';
+      var q = document.createElement('p');
+      q.className = 'quiz-q';
+      q.textContent = (idx + 1) + '. ' + item.text;
+      var btns = document.createElement('div');
+      btns.className = 'quiz-btns';
+      ['yes', 'no'].forEach(function (choice) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'q-btn' + (val === choice ? ' selected' : '');
+        b.setAttribute('aria-pressed', val === choice ? 'true' : 'false');
+        b.textContent = choice === 'yes' ? 'Yes' : 'No';
+        b.addEventListener('click', function () {
+          answers[idx] = choice;
+          renderQuiz();
+        });
+        btns.appendChild(b);
+      });
+      row.appendChild(q);
+      row.appendChild(btns);
+      list.appendChild(row);
+    });
+    count.textContent = answered + ' of ' + questions.length + ' answered';
+    if (answered === 0) {
+      result.classList.add('hidden');
+      return;
+    }
+    result.classList.remove('hidden');
+    if (risk >= 4) {
+      resultTitle.textContent = 'Higher exposure (' + risk + ' of ' + answered + ' risk signals)';
+      resultBody.textContent = 'A weekly social scan and 90-day data-broker cleanup can clear blind spots before your next search.';
+    } else if (risk >= 2) {
+      resultTitle.textContent = 'Moderate exposure (' + risk + ' of ' + answered + ' risk signals)';
+      resultBody.textContent = 'A quick scan can flag old tagged photos or broker listings you may not know are live.';
+    } else {
+      resultTitle.textContent = 'Lower exposure (' + risk + ' of ' + answered + ' risk signals)';
+      resultBody.textContent = 'You have a good start. Automated scans help keep new broker listings and tags from slipping in.';
+    }
+    if (typeof window.updateQuizFormParams === 'function') { var _parts = []; questions.forEach(function (item, i) { if (answers[i]) _parts.push((i + 1) + ':' + (answers[i] === 'yes' ? 'Y' : 'N')); }); window.updateQuizFormParams(risk, _parts.join(',')); }
+  }
+
+  if (reset) reset.addEventListener('click', function () { answers = {}; renderQuiz(); });
+  renderQuiz();
+
+  var slider = document.getElementById('score-slider');
+  var valEl = document.getElementById('score-val');
+  var bandEl = document.getElementById('score-band');
+  var noteEl = document.getElementById('score-note');
+  if (slider && valEl && bandEl && noteEl) {
+    slider.addEventListener('input', function () {
+      var v = Number(slider.value);
+      valEl.textContent = String(v);
+      if (v < 200) { bandEl.textContent = 'Severe'; noteEl.textContent = 'High risk flags need attention right away.'; }
+      else if (v < 400) { bandEl.textContent = 'At risk'; noteEl.textContent = 'Public posts or broker listings may hurt first impressions.'; }
+      else if (v < 550) { bandEl.textContent = 'Needs work'; noteEl.textContent = 'You are close. A weekly scan catches what is left.'; }
+      else if (v < 700) { bandEl.textContent = 'Solid'; noteEl.textContent = 'Looking strong. Keep weekly scans running to stay ahead.'; }
+      else { bandEl.textContent = 'Strong'; noteEl.textContent = 'Your public name is clean and ready for any search.'; }
+    });
+    slider.addEventListener('change', function () {
+      if (typeof window.updateHlDoorFormParams === 'function') {
+        window.updateHlDoorFormParams({ slider_score: String(Number(slider.value)) });
+      }
+    });
+  }
+})();
+</script>
+
+
+</main>
+
+<script>
+var DOOR_SLUG = "reputation";
+var FORM_KEY = "idshield";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Get Your IDShield Reputation Options"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+</html>

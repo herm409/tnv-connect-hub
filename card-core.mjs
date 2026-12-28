@@ -1,5 +1,5 @@
-// Pure business logic for Connect Hub (Field Card Edition 1 backed by Personal Links getAffiliate).
-// Shared by index.html (browser ES module) and tests/connect-hub.test.mjs (Node tests).
+// Pure business logic for Connect Hub (Field Card Edition 1 + 18 door sub-pages, backed by getAffiliate).
+// Shared by index.html, door-page.mjs, share-contact.mjs, and tests/connect-hub.test.mjs.
 
 export const GET_AFFILIATE_URL =
   'https://us-central1-activitytracker-e2b7a.cloudfunctions.net/getAffiliate';
@@ -14,6 +14,27 @@ export const DENIED_STATUSES = new Set([
   'canceled',
   'cancelled',
 ]);
+
+export const ALL_DOOR_SLUGS = [
+  '1099',
+  'advantage',
+  'breach-check',
+  'culture',
+  'eb',
+  'financial',
+  'ids',
+  'legacy',
+  'ls',
+  'owners',
+  'parents',
+  'professional',
+  'realestate',
+  'reputation',
+  'sb',
+  'solutions',
+  'student',
+  'will',
+];
 
 export function sanitizeHandle(raw) {
   if (!raw) return null;
@@ -71,15 +92,26 @@ export function telHref(raw) {
   return digits ? 'tel:' + digits : '';
 }
 
-export function smsHref(raw, firstName) {
+export function smsHref(raw, firstName, customBody) {
   const s = String(raw || '').trim();
   if (!s) return '';
   const digits = s.replace(/[^\d+]/g, '');
   if (!digits) return '';
-  const body = firstName
-    ? 'Hi ' + firstName + ', great connecting with you!'
-    : 'Hi, great connecting with you!';
+  const body =
+    customBody ||
+    (firstName
+      ? 'Hi ' + firstName + ', great connecting with you!'
+      : 'Hi, great connecting with you!');
   return 'sms:' + digits + '?&body=' + encodeURIComponent(body);
+}
+
+export function mailtoHref(rawEmail, subject, body) {
+  const em = String(rawEmail || '').trim();
+  if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return '';
+  const params = [];
+  if (subject) params.push('subject=' + encodeURIComponent(subject));
+  if (body) params.push('body=' + encodeURIComponent(body));
+  return 'mailto:' + encodeURIComponent(em) + (params.length ? '?' + params.join('&') : '');
 }
 
 export function initials(name) {
@@ -158,136 +190,175 @@ export function normalizeSocialLinks(rawLinks) {
   return out;
 }
 
-// 18 built-in LegalShield resource doors from Field Card Edition 1,
-// backed by https://{corporateUsername}.legalshieldassociate.com
+// 18 built-in LegalShield resource doors with exact /<slug>/ sub-page routes and corporate LegalShield paths
 export const DOORS = {
   'the-opportunity': {
     id: 'the-opportunity',
+    slug: 'culture',
     label: 'The Opportunity',
     sublabel: 'Learn about working with LegalShield',
     icon: 'opportunity',
     path: '/',
+    topic: 'LegalShield Opportunity Overview',
   },
   'small-business': {
     id: 'small-business',
+    slug: 'sb',
     label: 'Small Business Needs Check',
     sublabel: 'Five quick steps to a matching plan',
     icon: 'small-business',
     path: '/smb',
+    topic: 'Small Business Legal Plan Options',
   },
   'identity-protection': {
     id: 'identity-protection',
+    slug: 'breach-check',
     label: 'Breach Check',
     sublabel: 'Check if your email was exposed',
     icon: 'breach',
     path: '/identity',
+    topic: 'Breach Check and IDShield Options',
   },
   ids: {
     id: 'ids',
+    slug: 'ids',
     label: 'IDShield',
     sublabel: 'Identity monitoring and restoration',
     icon: 'ids',
     path: '/identity',
+    topic: 'IDShield Identity Monitoring Options',
   },
   reputation: {
     id: 'reputation',
+    slug: 'reputation',
     label: 'Reputation',
     sublabel: 'Clean up what shows up on your name',
     icon: 'reputation',
     path: '/identity',
+    topic: 'IDShield Reputation Options',
   },
   advantage: {
     id: 'advantage',
+    slug: 'advantage',
     label: 'Legal Advantage',
     sublabel: 'A lawyer on call before costs add up',
     icon: 'advantage',
     path: '/',
+    topic: 'Personal and Family Legal Plan Details',
   },
   'make-your-will': {
     id: 'make-your-will',
+    slug: 'will',
     label: 'Make Your Will',
     sublabel: 'Start your will online',
     icon: 'will',
     path: '/estate-planning',
+    topic: 'Starting My Will Online',
   },
   legacy: {
     id: 'legacy',
+    slug: 'legacy',
     label: 'Legacy & Estate',
     sublabel: 'Keep what you built in the right hands',
     icon: 'legacy',
     path: '/estate-planning',
+    topic: 'Will and Legacy Plan Details',
   },
   parents: {
     id: 'parents',
+    slug: 'parents',
     label: 'For Parents',
     sublabel: 'Cover your student before problems hit',
     icon: 'parents',
     path: '/',
+    topic: 'Parent Walkthrough Request',
   },
   'home-business': {
     id: 'home-business',
+    slug: '1099',
     label: '1099 & Home Business',
     sublabel: 'For 1099 contractors and home businesses',
     icon: 'home-business',
     path: '/legal/home-business',
+    topic: '1099 and Home Business Plan Options',
   },
   owners: {
     id: 'owners',
+    slug: 'owners',
     label: 'Business Owners',
     sublabel: 'Business law firm backup for small shops',
     icon: 'owners',
     path: '/smb',
+    topic: 'Business Owner Legal Plan Options',
   },
   ls: {
     id: 'ls',
+    slug: 'ls',
     label: 'Insurance Agent Partner',
     sublabel: 'For licensed insurance agents',
     icon: 'ls',
     path: '/benefits',
+    topic: 'Insurance Agent Partner Info',
   },
   eb: {
     id: 'eb',
+    slug: 'eb',
     label: 'Employee Benefits',
     sublabel: 'Voluntary benefits for employers',
     icon: 'eb',
     path: '/benefits',
+    topic: 'Voluntary Employer Benefits Info',
   },
   realestate: {
     id: 'realestate',
+    slug: 'realestate',
     label: 'Real Estate Partner',
     sublabel: 'For real estate agents and brokers',
     icon: 'realestate',
     path: '/smb',
+    topic: 'Real Estate Partner Info',
   },
   financial: {
     id: 'financial',
+    slug: 'financial',
     label: 'Financial & CPA Partner',
     sublabel: 'For CPAs, RIAs and tax professionals',
     icon: 'financial',
     path: '/benefits',
+    topic: 'Financial and CPA Partner Info',
   },
   student: {
     id: 'student',
+    slug: 'student',
     label: 'For Students',
     sublabel: 'Build business skills on your schedule',
     icon: 'student',
     path: '/',
+    topic: 'Student Opportunity Info',
   },
   professional: {
     id: 'professional',
+    slug: 'professional',
     label: 'For Professionals',
     sublabel: 'Straight answers on a flexible business',
     icon: 'professional',
     path: '/',
+    topic: 'Flexible Business Overview',
   },
   'solutions-app': {
     id: 'solutions-app',
+    slug: 'solutions',
     label: 'Download Our App',
     sublabel: 'Get the LegalShield mobile app',
     icon: 'app',
     path: '/',
+    topic: 'LegalShield Mobile App Question',
   },
 };
+
+export const DOORS_BY_SLUG = Object.fromEntries(
+  Object.values(DOORS).map((d) => [d.slug, d])
+);
 
 export const FEATURED_DOOR_IDS = [
   'the-opportunity',
@@ -323,27 +394,54 @@ export const DOOR_GROUPS = [
   },
 ];
 
-export function doorUrl(door, corporateUsername) {
+export function legalShieldUrl(corporateUsername, subPath = '/') {
   const corp = sanitizeCorporateUsername(corporateUsername);
-  if (!corp) return 'https://www.legalshield.com';
-  return 'https://' + corp + '.legalshieldassociate.com' + door.path;
+  if (!corp) return '';
+  const cleanPath = String(subPath || '/').startsWith('/') ? String(subPath || '/') : '/' + String(subPath || '');
+  return 'https://' + corp + '.legalshieldassociate.com' + cleanPath;
 }
 
-export function buildDoorModel(corporateUsername) {
+export function doorUrl(door, corporateUsername) {
+  return legalShieldUrl(corporateUsername, door.path) || 'https://www.legalshield.com';
+}
+
+export function doorPageUrl(door, handle) {
+  const clean = sanitizeHandle(handle);
+  if (!clean) return '/' + door.slug + '/';
+  return '/' + door.slug + '/?link=' + encodeURIComponent(clean);
+}
+
+export function buildDoorModel(corporateUsername, handle) {
   const featured = FEATURED_DOOR_IDS.map((id) => ({
     ...DOORS[id],
-    href: doorUrl(DOORS[id], corporateUsername),
+    href: handle ? doorPageUrl(DOORS[id], handle) : doorUrl(DOORS[id], corporateUsername),
+    lsHref: legalShieldUrl(corporateUsername, DOORS[id].path),
   }));
   const groups = DOOR_GROUPS.map((g) => ({
     id: g.id,
     label: g.label,
     doors: g.doors.map((id) => ({
       ...DOORS[id],
-      href: doorUrl(DOORS[id], corporateUsername),
+      href: handle ? doorPageUrl(DOORS[id], handle) : doorUrl(DOORS[id], corporateUsername),
+      lsHref: legalShieldUrl(corporateUsername, DOORS[id].path),
     })),
   }));
   const moreCount = groups.reduce((sum, g) => sum + g.doors.length, 0);
   return { featured, groups, moreCount, totalCount: featured.length + moreCount };
+}
+
+export function buildDoorContactLinks(affiliate, slug, handle) {
+  const door = DOORS_BY_SLUG[slug] || { topic: 'LegalShield Info', path: '/' };
+  const first = firstNameOf(affiliate && affiliate.fullName);
+  const greeting = first ? 'Hi ' + first + ', ' : 'Hi, ';
+  const body = greeting + 'I just checked out your ' + door.topic + ' page and would like to connect.';
+  return {
+    sms: smsHref(affiliate && affiliate.phone, first, body),
+    mailto: mailtoHref(affiliate && affiliate.email, door.topic, body),
+    lsUrl: legalShieldUrl(affiliate && affiliate.corporateUsername, door.path),
+    backHref: handle ? '/?link=' + encodeURIComponent(handle) : '/',
+    topic: door.topic,
+  };
 }
 
 function vEsc(s) {

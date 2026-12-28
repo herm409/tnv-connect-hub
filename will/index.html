@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Make-A-Will | Shared by Your Associate</title>
+  <meta property="og:title" content="Estate Planning">
+  <meta property="og:image" content="https://connect.wearetnv.com/connect-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  
+  <style>
+    :root {
+      --ink: #1B2430;
+      --paper: #F4EFE6;
+      --accent: #8B3A2A;
+      --muted: #5C6570;
+      --line: #E4D9C8;
+      --wash: #EDE6D8;
+      --font-display: "Albert Sans", Inter, sans-serif;
+      --font-body: Inter, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1.05rem; line-height: 1.55; }
+    .hidden { display: none !important; }
+    #associate-banner, #guest-banner {
+      position: sticky; top: 0; z-index: 45; background: var(--ink); color: #fff;
+      font-size: .85rem; padding: .4rem .9rem;
+    }
+    #associate-banner a, #guest-banner a { color: #fff; }
+    #main-nav {
+      position: sticky; top: 60px; z-index: 40;
+      background: rgba(244,239,230,.94); border-bottom: 1px solid var(--line);
+    }
+    .nav-row { max-width: 40rem; margin: 0 auto; padding: .55rem 1rem; display: flex; justify-content: space-between; align-items: baseline; }
+    .brand { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 2.3rem 1.1rem; }
+    h1, h2 { font-family: var(--font-display); letter-spacing: -.03em; line-height: .96; margin: 0 0 .8rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.05rem); max-width: 16ch; }
+    h2 { font-size: clamp(1.4rem, 4vw, 2rem); max-width: 22ch; }
+    p { margin: 0 0 1rem; }
+    .fine { font-size: .8rem; color: var(--muted); }
+    .kicker { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .45rem; }
+    #hero { background: var(--ink); color: #fff; }
+    .hero-plate {
+      aspect-ratio: 16 / 9;
+      background: #1b2430 url("hero.jpg") 50% 42% / cover no-repeat;
+    }
+    #hero .hero-copy { padding-top: 1.3rem; padding-bottom: 1.5rem; }
+    #hero p { color: #d7d0c4; max-width: 38ch; }
+    #hero .kicker { color: #E8C4B6; }
+    @media (min-width: 800px) {
+      #hero { position: relative; min-height: 86vh; display: flex; align-items: flex-end; }
+      .hero-plate { position: absolute; inset: 0; aspect-ratio: auto; }
+      .hero-plate::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(27,36,48,.18) 20%, rgba(27,36,48,.88) 100%);
+      }
+      #hero .hero-copy { position: relative; z-index: 1; padding-bottom: 3rem; }
+    }
+    .proof { display: grid; gap: 1rem; margin: 1rem 0; }
+    @media (min-width: 720px) { .proof { grid-template-columns: 1fr 1fr; } }
+    .proof a { color: inherit; text-decoration: none; display: block; padding-top: .4rem; border-top: 1px solid var(--line); }
+    .proof a strong { display: block; font-family: var(--font-display); letter-spacing: -.02em; }
+    .proof a span { display: block; color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+    #myths { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ledger { display: grid; gap: 1.1rem; margin: 1.1rem 0 1.4rem; }
+    @media (min-width: 720px) { .ledger { grid-template-columns: 1fr 1fr; } }
+    .ledger strong { display: block; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -.02em; }
+    .ledger p { margin: .35rem 0 0; color: var(--muted); }
+    .price-col strong { color: var(--accent); }
+    #docs { background: var(--wash); }
+    #docs ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+    #webinar { background: var(--ink); color: #fff; }
+    #webinar p { color: #d7d0c4; }
+    .clip { position: relative; aspect-ratio: 16/9; background: #000; margin: 1rem 0; }
+    .clip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    #guide { background: var(--paper); }
+    label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: .6rem 0 .25rem; }
+    input {
+      width: 100%; min-height: 44px; padding: .55rem .7rem;
+      border: 1px solid var(--line); background: #fff; font: inherit;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    .btn, button.btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--ink);
+      background: transparent; color: var(--ink); text-decoration: none; font-weight: 600; font: inherit;
+    }
+    .btn-solid { background: var(--ink); color: #fff; }
+    #hero .btn, #webinar .btn { border-color: #fff; color: #fff; }
+    #hero .btn-solid, #webinar .btn-solid { background: #fff; color: var(--ink); }
+    .doors { display: grid; gap: .4rem; margin: 1rem 0; }
+    .doors a { color: var(--ink); text-decoration: none; display: block; padding: .7rem 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .doors a span { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
+    footer { padding: 1.5rem 1rem 1.75rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); }
+    #floating-partner-pill { display: none !important; }
+    #referral-modal, #video-lightbox {
+      position: fixed; inset: 0; z-index: 80; background: rgba(27,36,48,.55);
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .sheet { background: var(--paper); padding: 1.2rem; max-width: 24rem; }
+    img.face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: .4rem; }
+    </style>
+  <style>
+    /* Field Card door additions */
+    .hero-plate { background-image: url("/doors/will-hero.webp"); }
+    #associate-banner { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
+    #associate-banner .fc-who { display: inline-flex; align-items: center; gap: .1rem; }
+    #associate-banner .fc-actions { display: inline-flex; align-items: center; gap: .5rem; margin-left: auto; }
+    #associate-banner a { text-decoration: underline; text-underline-offset: 2px; }
+    .fc-initials {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 9999px;
+      background: #8B3A2A; color: #fff; font-weight: 700; font-size: 11px;
+      letter-spacing: .02em; flex-shrink: 0; margin-right: .4rem; vertical-align: middle;
+    }
+    .fc-back { color: #E8C4B6 !important; font-weight: 700; text-decoration: none !important; white-space: nowrap; }@media (hover: hover) and (pointer: fine) { .fc-back:hover { text-decoration: underline !important; } }
+    #main-nav { top: 0; }
+    .fc-jumps { max-width: 40rem; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: .45rem 1rem .55rem; }
+    .fc-jumps a { flex: 0 0 auto; white-space: nowrap; font-size: .78rem; font-weight: 700; color: var(--ink); text-decoration: none; padding: .3rem .6rem; border: 1px solid var(--line); background: #fff; }
+    section[id] { scroll-margin-top: 170px; }
+    #hero .hero-copy p.hero-sub { max-width: 46ch; }
+    #hero .fine, .fc-on-dark .fine { color: #d7d0c4; }
+    .fc-contact-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 1rem; align-items: center; }
+    .fc-contact-row span.fc-sep { color: var(--muted); }
+    #webinar .fc-contact-row span.fc-sep { color: #d7d0c4; }
+    #start { background: var(--paper); border-top: 1px solid var(--line); }
+    footer a { color: var(--ink); font-weight: 600; }
+  </style>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style><style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<style id="fc-audit-fixes">#associate-phone-link{min-width:44px;justify-content:center}#associate-banner a,.fc-back,.fc-jumps a,footer a,#sticky-cta a{display:inline-flex;align-items:center;min-height:44px}</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+<body class="hl-shell hl-door-will" data-door-slug="will" data-ls-default-path="/estate-planning">
+<main>
+  <div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+<nav class="hl-subnav" aria-label="On this page">
+  <div class="hl-subnav-inner">
+    <a href="#myths">Why It Matters</a>
+    <a href="#docs">What Is Included</a>
+    <a href="#session">Watch Session</a>
+  </div>
+</nav>
+
+
+  <section id="hero">
+    <div class="hero-plate" role="img" aria-label="A couple at the kitchen table with a will"></div>
+    <div class="wrap hero-copy">
+      <p class="kicker">Simple Estate Planning</p>
+      <h1>Finish Your Standard Will Without High Legal Bills.</h1>
+      <p class="hero-sub">Most families put off writing a Will for years because they do not know where to start. Watch the 20-minute overview and see how a provider law firm guides you step by step.</p>
+      <div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Get Help Starting Your Will</a></div>
+      <p class="fine">No prices are listed on this page. Review current plan options directly on <span class="fc-assoc-name">Your Associate</span>'s official PPLSI site.</p>
+    </div>
+  </section>
+
+  <section id="myths">
+    <div class="wrap">
+      <p class="kicker">The Two Reasons Families Wait</p>
+      <h2>You Look at the Price. Your Family Pays the Cost.</h2>
+      <div class="ledger">
+        <div class="price-col">
+          <strong>Price</strong>
+          <p>An attorney billed by the hour. That big upfront number is what stops most families from ever starting.</p>
+        </div>
+        <div>
+          <strong>Cost</strong>
+          <p>Family arguments. Strained relationships. Hard medical and care decisions nobody was named to make. Added stress and delays in probate.</p>
+        </div>
+      </div>
+      <p>The person who skips the Will does not pay that cost. The people they love do.</p>
+      <h2>You Do Not Need a Pile of Assets to Need a Will.</h2>
+      <p>If there is someone you love, there is something worth putting in writing: who decides, who cares for your children, and what happens to what you have worked for. Leaving no Will still leaves them a mess.</p>
+      <p>Most American adults still don’t have one. Caring.com 2025 Wills and Estate Planning Study: 24% of U.S. adults reported having a will.</p>
+
+      <p class="kicker">One member</p>
+      <p>“I thought estate planning was only for the wealthy. This membership made it affordable and incredibly easy to protect my children.”</p>
+      <p class="fine">Real member story. Not a promise. Not legal advice.</p>
+      <div class="clip">
+        <iframe loading="lazy" src="https://player.vimeo.com/video/1207486159?title=0&byline=0&portrait=0" title="Member story" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <p class="kicker">What the membership prepares</p>
+      <h2>A Real Lawyer Prepares Your Documents. You Do Not Download a Blank Form and Hope.</h2>
+      <ul>
+        <li>Standard Will</li>
+        <li>Living Will</li>
+        <li>Health Care Power of Attorney</li>
+      </ul>
+      <p>Confirm exact coverage on your plan directly on <span class="fc-assoc-name">Your Associate</span>'s PPLSI site. DIY forms can hide costly mistakes until probate, and crossing out lines on an old Will can invalidate the whole document.</p>
+
+      <p class="kicker">Two Quick Shorts</p>
+      <div class="proof">
+        <div>
+          <p class="fine">Living Will</p>
+          <div class="clip">
+            <iframe loading="lazy" src="https://player.vimeo.com/video/1210202104?title=0&byline=0&portrait=0" title="Living Will" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          </div>
+          <p class="fine">There is something to leave besides money.</p>
+        </div>
+        <div>
+          <p class="fine">Durable Power of Attorney</p>
+          <div class="clip">
+            <iframe loading="lazy" src="https://player.vimeo.com/video/1210202253?title=0&byline=0&portrait=0" title="Durable Power of Attorney" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          </div>
+          <p class="fine">The hard decision still has to be made. Name who makes it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="session">
+    <div class="wrap">
+      <p class="kicker">The session</p>
+      <h2>The Love Letter Will</h2>
+      <p>A 20-minute session on how simple this can be, and how a provider lawyer with PPLSI can prepare your Will without hourly attorney fees.</p>
+      <div class="clip">
+        <iframe loading="lazy" src="https://player.vimeo.com/video/1217457897?h=c8ffe5d68e&title=0&byline=0&portrait=0" title="The Love Letter Will" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <p class="kicker">Start your Will</p>
+      <h2>Ready to Put Your Wishes in Writing?</h2>
+      <p>Ready to enroll? Start your Will on <span class="fc-assoc-name">Your Associate</span>'s official PPLSI site. Have a question first? Use the form below and your associate will walk you through it.</p>
+      <div class="row">
+        <a class="btn btn-solid fc-will-cta" data-will-cta href="#" data-ls-path="/estate-planning" target="_blank" rel="noopener noreferrer">Start Your Will With&nbsp;<span class="fc-assoc-name">Your Associate</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Ready to Start Your Will?</h2>
+  <p class="hl-form-sub">Tap Text or Email below and your associate will walk you through how to get started.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+
+<footer>
+    <div class="wrap" style="padding:0;">
+      <p>Standard Will, Living Will, and Health Care Power of Attorney are prepared by the provider law firm on qualifying PPLSI plans. Confirm exact coverage and terms on the official enrollment site. Some services have a waiting period, and some matters are excluded. This page is owned and operated by a LegalShield Independent Associate for informational purposes and is not the official corporate website or legal advice. LegalShield, IDShield, and Pre-Paid Legal Services, Inc. are registered trademarks.</p>
+      <p>Shared by <span class="fc-assoc-name">Your Associate</span>, LegalShield Independent Associate.</p>
+      <p><a href="/" data-hl-back>Save my contact</a> &nbsp; <a href="/" data-hl-back>&larr; Back to your associate&#39;s card</a></p>
+    </div>
+  </footer>
+
+  <div id="referral-modal" class="hidden" onclick="if(event.target===this)closeReferralModal()">
+    <div class="sheet">
+      <h3>Referral required</h3>
+      <p>Use the personal link from your LegalShield Independent Associate to enroll or view plans.</p>
+      <button type="button" class="btn" onclick="closeReferralModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    /* vName support, kept from the source page */
+    (function () {
+      function viewerFirstName() {
+        try {
+          var p = new URLSearchParams(location.search);
+          var raw = String(p.get('vName') || p.get('first') || '').trim();
+          var clean = raw.replace(/[<>&"]/g, '').replace(/\s+/g, ' ').slice(0, 40);
+          if (!clean || !/^[A-Za-z][A-Za-z .'\-]{0,39}$/.test(clean)) return '';
+          return clean;
+        } catch (e) { return ''; }
+      }
+      window.__tnvPaintViewerName = function () {
+        var name = viewerFirstName();
+        document.querySelectorAll('.viewer-name').forEach(function (el) { el.textContent = name; });
+        document.querySelectorAll('.when-named').forEach(function (el) {
+          el.classList.toggle('hidden', !name);
+        });
+      };
+    })();
+  </script>
+  <script>
+    /* =========================================================
+       Field Card door: Make-A-Will.
+       Associate details come from the card as filled placeholders, not from getAffiliate.
+       Placeholders: first_name, full_name, username, phone, photo_url, card_url.
+       Start Your Will link: https://{username}.legalshieldassociate.com/estate-planning
+       (same pattern the source page builds for its Start the will button).
+       ========================================================= */
+    const FC = { firstName: "", fullName: "", username: "", phone: "", photoUrl: "", cardUrl: "/", resolutionUrl: "" };
+    const FALLBACK_NAME = 'Your LegalShield Independent Associate';
+
+    function filled(v) {
+      v = String(v || '').trim();
+      return v && !/^\{\{.*\}\}$/.test(v) ? v : '';
+    }
+
+    function sanitizeUsername(raw) {
+      const clean = filled(raw)
+        .replace(/^https?:\/\//i, '')
+        .replace(/\.legalshieldassociate\.com.*$/i, '')
+        .replace(/\/.*$/, '')
+        .replace(/\s+/g, '');
+      if (!clean || !/^[a-zA-Z0-9][a-zA-Z0-9._\-]{0,63}$/.test(clean)) return null;
+      return clean;
+    }
+
+    function willUrl() {
+      const slug = sanitizeUsername(FC.username);
+      return slug ? 'https://' + slug.toLowerCase() + '.legalshieldassociate.com/estate-planning' : null;
+    }
+
+    function openReferralModal() {
+      const modal = document.getElementById('referral-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeReferralModal() {
+      const modal = document.getElementById('referral-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function setWillLinks(url) {
+      document.querySelectorAll('[data-will-cta]').forEach((cta) => {
+        if (!url) {
+          cta.setAttribute('href', '#');
+          cta.removeAttribute('target');
+          cta.removeAttribute('rel');
+          cta.onclick = (e) => { e.preventDefault(); openReferralModal(); };
+          return;
+        }
+        cta.setAttribute('href', url);
+        cta.setAttribute('target', '_blank');
+        cta.setAttribute('rel', 'noopener noreferrer');
+        cta.onclick = null;
+      });
+    }
+
+    function initialsOf(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '';
+      const first = parts[0][0] || '';
+      const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
+      return (first + last).toUpperCase();
+    }
+
+    function applyAssociateFace() {
+      const img = document.getElementById('associate-face');
+      const badge = document.getElementById('associate-initials');
+      const url = filled(FC.photoUrl);
+      const showInitials = () => {
+        if (img) { img.classList.add('hidden'); img.removeAttribute('src'); }
+        if (badge) {
+          const ini = initialsOf(filled(FC.fullName));
+          badge.textContent = ini;
+          badge.classList.toggle('hidden', !ini);
+        }
+      };
+      if (!img || !/^(https:\/\/|\/|file:\/\/)/i.test(url)) { showInitials(); return; }
+      img.onload = () => { img.classList.remove('hidden'); if (badge) badge.classList.add('hidden'); };
+      img.onerror = showInitials;
+      img.src = url;
+      if (img.complete) { if (img.naturalWidth) img.onload(); else showInitials(); }
+    }
+
+    function applyPhone() {
+      const phone = filled(FC.phone).replace(/[^0-9+]/g, '');
+      const ok = /^\+?[0-9]{7,15}$/.test(phone);
+      const first = filled(FC.firstName) || filled(FC.fullName).split(/\s+/)[0] || '';
+      const tel = 'tel:' + phone;
+      const sms = '#hl-form-section';
+      document.querySelectorAll('.fc-call').forEach((el) => { if (ok) el.setAttribute('href', tel); });
+      document.querySelectorAll('.fc-sms').forEach((el) => { if (ok) el.setAttribute('href', sms); });
+      document.querySelectorAll('.fc-if-phone').forEach((el) => el.classList.toggle('hidden', !ok));
+    }
+
+    function applyCardLinks() {
+      const cardUrl = filled(FC.cardUrl).replace(/\/$/, '');
+      const slug = sanitizeUsername(FC.username);
+      document.querySelectorAll('a[href^="/"]').forEach((a) => {
+        const suffix = a.getAttribute('href').slice('/'.length);
+        a.setAttribute('href', (cardUrl || (slug ? '/' + slug : '/')) + suffix);
+      });
+    }
+
+    function applyAssociate() {
+      const banner = document.getElementById('associate-banner');
+      const guestBanner = document.getElementById('guest-banner');
+      const fullName = filled(FC.fullName);
+      const firstName = filled(FC.firstName) || (fullName ? fullName.split(/\s+/)[0] : '');
+      const displayName = fullName || FALLBACK_NAME;
+      const namedEl = document.getElementById('associate-shared-named');
+      const fbEl = document.getElementById('associate-shared-fallback');
+      if (namedEl) namedEl.classList.toggle('hidden', !fullName);
+      if (fbEl) fbEl.classList.toggle('hidden', !!fullName);
+      const nameEl = document.getElementById('associate-name');
+      if (nameEl) nameEl.textContent = displayName;
+
+      document.querySelectorAll('.fc-assoc-name').forEach((el) => { el.textContent = displayName; });
+      document.querySelectorAll('.fc-assoc-first').forEach((el) => { el.textContent = firstName || 'your associate'; });
+
+      applyCardLinks();
+      applyAssociateFace();
+      applyPhone();
+      const url = willUrl();
+      setWillLinks(url);
+
+      if (!url) {
+        /* No associate on this door: show the Referral required banner. */
+        if (banner) banner.classList.add('hidden');
+        if (guestBanner) guestBanner.classList.remove('hidden');
+      } else {
+        if (guestBanner) guestBanner.classList.add('hidden');
+        if (banner) banner.classList.remove('hidden');
+      }
+      if (window.__tnvPaintViewerName) window.__tnvPaintViewerName();
+    }
+
+    window.addEventListener('DOMContentLoaded', applyAssociate);
+  </script>
+
+
+</main>
+<script>
+var DOOR_SLUG = "will";
+var FORM_KEY = "legal_and_estate";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Ready to Start Your Will?"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+</html>

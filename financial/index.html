@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Financial Professionals &amp; CPAs | LegalShield Independent Associate</title>
+  <style>
+
+    :root {
+      --navy-950: #061018;
+      --navy-900: #0B1F33;
+      --navy-800: #132C45;
+      --navy-700: #1D3D5E;
+      --gold-400: #C8A96E;
+      --gold-500: #B08D57;
+      --gold-700: #7A5E35;
+      --gold-100: #F4ECE0;
+      --paper: #F7F6F3;
+      --card: #FFFFFF;
+      --line: #E4DFD5;
+      --ink: #0B1F33;
+      --ink-muted: #425466;
+      --ink-soft: #5A6B7C;
+      --ok-bg: #EAF6EE;
+      --ok-ink: #175C34;
+      --warn-bg: #FDF4E3;
+      --warn-ink: #7A4F08;
+      --bad-bg: #FCECEB;
+      --bad-ink: #8E231D;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+      --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: #EAE6DF;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Standalone Door Page Styles (shared system for all 4 doors) */
+    .door-page {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Back to card: matched styling from the existing live doors, high-contrast ink on a light sticky bar. */
+    .door-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 246, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 18px;
+    }
+
+    .door-topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-card {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #14191F;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }@media (hover: hover) and (pointer: fine) { .back-card:hover { text-decoration: underline; } }
+
+    .door-id-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .door-hero {
+      background: linear-gradient(165deg, var(--navy-950) 0%, var(--navy-900) 65%, var(--navy-800) 100%);
+      color: #FFFFFF;
+      padding: 32px 20px 30px;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .door-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 10px;
+    }
+
+    .door-h1 {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.18;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #DCE4EE;
+      margin: 0 0 20px;
+      max-width: 60ch;
+    }
+
+    .host-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .host-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--gold-400);
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .host-avatar { position: relative; overflow: hidden; }
+    .host-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .host-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .host-role {
+      font-size: 13px;
+      color: #C8D4E2;
+      line-height: 1.3;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      background: var(--gold-400);
+      color: var(--navy-950);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--gold-400);
+      cursor: pointer;
+      transition: transform 150ms var(--ease-out), background 160ms var(--ease-out);
+    }
+
+
+    .cta-primary:active {
+      transform: scale(0.99);
+    }
+
+    .cta-sub {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: #C5D1DE;
+    }
+
+    .door-section {
+      padding: 28px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .door-section.alt {
+      background: #EFECE5;
+    }
+
+    .door-section.dark {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-bottom: 0;
+    }
+
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-700);
+      margin: 0 0 6px;
+    }
+
+    .door-section.dark .sec-kicker {
+      color: var(--gold-400);
+    }
+
+    .sec-h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.24;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .door-section.dark .sec-h2 {
+      color: #FFFFFF;
+    }
+
+    .sec-p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .door-section.dark .sec-p {
+      color: #DCE4EE;
+    }
+
+    .card-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.3;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .callout-box {
+      background: var(--gold-100);
+      border-left: 4px solid var(--gold-700);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .callout-box h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .callout-box p {
+      margin: 0;
+      font-size: 15px;
+      color: #2B3A4A;
+      line-height: 1.55;
+    }
+
+    /* Video & Photo Frames */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #061018;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .photo-figure {
+      margin: 16px 0 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .photo-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+
+    /* Interactive Cross-Sell Playbook in Door 1 (/ls) */
+    .playbook-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .pb-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 13px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .pb-btn[aria-selected="true"] {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stage-btn {
+      appearance: none;
+      border: 1px solid #CFC8BC;
+      background: #FAF8F4;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 11px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .stage-btn[aria-selected="true"] {
+      background: var(--gold-100);
+      border-color: var(--gold-700);
+      color: var(--ink);
+    }
+
+    /* Compliance Footer */
+    .door-footer {
+      background: var(--navy-950);
+      color: #B9C4D0;
+      padding: 24px 20px 28px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .door-footer p {
+      margin: 0 0 10px;
+    }
+
+    .door-footer .footer-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-400);
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 44px;
+      margin-top: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  
+    body { background: #F7F6F3; }
+    .door-h1 { font-size: clamp(29px, 4vw, 38px); }
+    @media (min-width: 720px) {
+      .card-stack.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .cta-primary { width: auto; min-width: 280px; }
+    }
+  </style>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style><style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+<body class="hl-shell hl-door-financial" data-door-slug="financial" data-ls-default-path="/benefits">
+
+
+          <main>
+<article class="door-page" data-door="financial">
+            <div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+
+
+            <section class="door-hero">
+              <div class="door-wrap">
+                <span class="eyebrow">For Financial Professionals &amp; CPAs</span>
+                <h1 class="door-h1">Help Clients Close Legal &amp; Identity Gaps Around Their Plan.</h1>
+                <p class="hero-lead">A solid financial plan can still be disrupted by an identity breach or missing Will. See how financial professionals and CPAs connect clients to PPLSI resources with zero extra admin work.</p>
+
+
+                <div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request Financial & CPA Partner Info</a></div>
+                <p class="cta-sub">Opens directly in your phone or email app.</p>
+              </div>
+            </section>
+
+            <section class="door-section">
+              <div class="door-wrap">
+                <p class="sec-kicker">Protect Your Own Practice</p>
+                <h2 class="sec-h2">Turn Surprise Legal and Cyber Bills Into a Fixed Monthly Plan</h2>
+                <p class="sec-p">Accounting and advisory firms face strict rules and real vendor exposure. Prepaid legal and identity plans give your firm steady access before a dispute grows.</p>
+
+                <div class="card-stack cols-2">
+                  <div class="info-card">
+                    <h3>Contract and Lease Reviews</h3>
+                    <p>Send commercial leases, vendor deals, or software contracts to a provider lawyer instead of paying hourly rates each time.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>Collect Past-Due Invoices</h3>
+                    <p>Provider law firms can draft collection letters on official letterhead so you recover fees without handing a big cut to a collection agency.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>FTC Safeguards &amp; WISP Support</h3>
+                    <p>Tax preparers must keep a Written Information Security Plan (WISP). Identity monitoring, incident support, and legal access fit inside that plan.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>SEC Reg S-ID Readiness</h3>
+                    <p>IDShield for Business supports identity theft monitoring, dark-web checks, and incident response for covered firms.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="door-section alt">
+              <div class="door-wrap">
+                <p class="sec-kicker">Help Clients Without Practicing Law</p>
+                <h2 class="sec-h2">Bridge Financial Plans and Legal Action</h2>
+                <div class="card-stack cols-2">
+                  <div class="info-card">
+                    <h3>For Tax Preparers &amp; CPAs</h3>
+                    <p>When a client faces a tax audit or needs help with a hijacked refund or fake W-2 request, point them to a provider law firm and Licensed Private Investigators.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>For Wealth Managers &amp; RIAs</h3>
+                    <p>Portfolios stay safer when families have basic estate papers. Affordable Wills, powers of attorney, and legal advice help protect assets from messy delays.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="door-section">
+              <div class="door-wrap">
+                <p class="sec-kicker">Regulatory &amp; Ethical Context</p>
+                <h2 class="sec-h2">Key Rules Addressed Upfront</h2>
+                <p class="sec-p">Financial professionals have strict oversight. Here are the four topics we review first before anyone contracts.</p>
+
+                <div class="card-stack cols-2">
+                  <div class="info-card">
+                    <h3>CPA: Attest vs. Non-Attest</h3>
+                    <p>Under AICPA Rule 503, CPAs in public practice may receive referral commissions only for non-attest clients (like tax prep or consulting) with written disclosure, not audit or review clients.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>RIA &amp; Form ADV</h3>
+                    <p>Serving as an Independent Associate is an Outside Business Activity. Financial professionals review Form ADV Part 2A and 2B disclosure rules with their compliance team.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>Not Legal Fee-Splitting</h3>
+                    <p>Commissions are paid by PPLSI for a monthly plan subscription, not a split of legal fees on a specific legal case under ABA rules.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>Vested From Day 1</h3>
+                    <p>No underwriting and no sales quotas. Ask your associate for the official PPLSI associate overview and commission schedule.</p>
+                  </div>
+                </div>
+
+                <div class="callout-box">
+                  <h3>Compliance Reminder</h3>
+                  <p>This page is a general overview for financial professionals, not legal or formal compliance advice. Always confirm Outside Business Activity and disclosure rules with your firm's Chief Compliance Officer.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="door-section dark">
+              <div class="door-wrap">
+                <p class="sec-kicker">Next Step</p>
+                <h2 class="sec-h2">Request the Financial Partner Overview From your associate</h2>
+                <p class="sec-p">Send a quick text to get contracting steps, plan summaries, and compliance notes to share with your office.</p>
+                <div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request Financial & CPA Partner Info</a></div>
+              </div>
+            </section>
+
+            <section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Request Financial & CPA Partner Info</h2>
+  <p class="hl-form-sub">Tap Text or Email below and your associate will share how financial professionals and CPAs partner with PPLSI.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+
+<footer class="door-footer">
+              <div class="door-wrap">
+                <p><strong>Your Associate</strong>, Independent Associate with PPLSI. LegalShield and IDShield are products of Pre-Paid Legal Services, Inc. (PPLSI).</p>
+                <p>PPLSI makes no promise of income or business. Results depend on the efforts of each individual who markets LegalShield and IDShield plans. Provider law firms and Licensed Private Investigators deliver covered services. All Licensed Private Investigators are licensed in the state of Oklahoma. See plan documents for complete terms, coverage, and limits.</p>
+                <a class="footer-back" href="/" data-hl-back>&larr; Back to your associate's card</a>
+              </div>
+            </footer>
+          </article>
+        
+
+
+</main>
+<script>
+var DOOR_SLUG = "financial";
+var FORM_KEY = "business_and_b2b";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Request Financial & CPA Partner Info"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+</html>
