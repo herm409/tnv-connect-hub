@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   ALL_DOOR_SLUGS,
   DOORS,
@@ -20,7 +21,7 @@ import {
   validateShareInput,
 } from '../card-core.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 test('All 18 /<slug>/index.html door sub-pages exist and match DOORS registry', () => {
   assert.equal(ALL_DOOR_SLUGS.length, 18);
