@@ -183,3 +183,14 @@ test('Automated scanner: ZERO HighLevel, ZERO hardcoded personal info, ZERO bann
     }
   }
 });
+
+test('Contact CTA section (#hl-form-section) appears cleanly above the footer on all 18 sub-pages', () => {
+  for (const slug of ALL_DOOR_SLUGS) {
+    const html = fs.readFileSync(path.join(ROOT, slug, 'index.html'), 'utf8');
+    const formIdx = html.indexOf('id="hl-form-section"');
+    const footerIdx = html.lastIndexOf('<footer');
+    assert.ok(formIdx > 0, 'Missing #hl-form-section on ' + slug);
+    assert.ok(footerIdx > 0, 'Missing <footer> on ' + slug);
+    assert.ok(formIdx < footerIdx, '#hl-form-section must appear before <footer> on ' + slug);
+  }
+});

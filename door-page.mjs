@@ -153,6 +153,14 @@ function applyAffiliateToDoor(affiliate, handle, slug) {
     }
   });
 
+  // Ensure the contact CTA section always sits cleanly above the footer
+  const formSection = document.getElementById('hl-form-section');
+  const footers = document.querySelectorAll('footer');
+  const mainFooter = footers.length ? footers[footers.length - 1] : null;
+  if (formSection && mainFooter && mainFooter.parentNode && (mainFooter.compareDocumentPosition(formSection) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+    mainFooter.parentNode.insertBefore(formSection, mainFooter);
+  }
+
   // Replace #doorForm with clean pre-filled Text (sms:) and Email (mailto:) buttons + optional LegalShield CTA
   const formSlot = document.getElementById('doorForm');
   if (formSlot) {
