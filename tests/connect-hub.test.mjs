@@ -194,3 +194,40 @@ test('Contact CTA section (#hl-form-section) appears cleanly above the footer on
     assert.ok(formIdx < footerIdx, '#hl-form-section must appear before <footer> on ' + slug);
   }
 });
+
+test('Top 3 featured doors match featured order and navy/orange styling', () => {
+  const model = buildDoorModel('glendahamilton', 'ghforeman');
+  assert.deepEqual(
+    model.featured.map((d) => d.slug),
+    ['solutions', 'sb', 'breach-check']
+  );
+  assert.equal(model.featured[0].label, 'Download Our App');
+  assert.equal(model.featured[0].sublabel, 'Create a free account today');
+  assert.equal(model.featured[1].label, 'Small Business Needs Check');
+  assert.equal(model.featured[2].label, 'Breach Check');
+
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /\.door\{[^}]*background:#10244a/i);
+  assert.match(html, /\.door\{[^}]*color:#f7f2e9/i);
+  assert.match(html, /\.door-icon\{[^}]*rgba\(224,123,42,\.14\)/i);
+  assert.match(html, /\.door::after\{[^}]*#e07b2a/i);
+});
+
+test('More resources uses exact 4-category 15-door accordion order', () => {
+  const model = buildDoorModel('glendahamilton', 'ghforeman');
+  assert.equal(model.moreCount, 15);
+  assert.equal(model.totalCount, 18);
+  assert.deepEqual(
+    model.groups.map((g) => g.id),
+    ['identity-privacy', 'family-legal', 'business', 'opportunity']
+  );
+  assert.deepEqual(
+    model.groups.map((g) => g.doors.map((d) => d.slug)),
+    [
+      ['ids', 'reputation'],
+      ['advantage', 'will', 'legacy', 'parents'],
+      ['1099', 'owners', 'ls', 'eb', 'realestate', 'financial'],
+      ['culture', 'student', 'professional'],
+    ]
+  );
+});

@@ -267,7 +267,7 @@ export const DOORS = {
   parents: {
     id: 'parents',
     slug: 'parents',
-    label: 'For Parents',
+    label: 'For parents',
     sublabel: 'Cover your student before problems hit',
     icon: 'parents',
     path: '/',
@@ -330,7 +330,7 @@ export const DOORS = {
   student: {
     id: 'student',
     slug: 'student',
-    label: 'For Students',
+    label: 'For students',
     sublabel: 'Build business skills on your schedule',
     icon: 'student',
     path: '/',
@@ -339,7 +339,7 @@ export const DOORS = {
   professional: {
     id: 'professional',
     slug: 'professional',
-    label: 'For Professionals',
+    label: 'For professionals',
     sublabel: 'Straight answers on a flexible business',
     icon: 'professional',
     path: '/',
@@ -349,7 +349,7 @@ export const DOORS = {
     id: 'solutions-app',
     slug: 'solutions',
     label: 'Download Our App',
-    sublabel: 'Get the LegalShield mobile app',
+    sublabel: 'Create a free account today',
     icon: 'app',
     path: '/',
     topic: 'LegalShield Mobile App Question',
@@ -361,7 +361,7 @@ export const DOORS_BY_SLUG = Object.fromEntries(
 );
 
 export const FEATURED_DOOR_IDS = [
-  'the-opportunity',
+  'solutions-app',
   'small-business',
   'identity-protection',
 ];
@@ -385,12 +385,7 @@ export const DOOR_GROUPS = [
   {
     id: 'opportunity',
     label: 'Opportunity',
-    doors: ['student', 'professional'],
-  },
-  {
-    id: 'tools',
-    label: 'Tools',
-    doors: ['solutions-app'],
+    doors: ['the-opportunity', 'student', 'professional'],
   },
 ];
 
