@@ -104,6 +104,7 @@ test('validateShareInput requires handle, name, and phone or email', () => {
 test('Public copy has zero banned phrases, zero em/en dashes, zero HighLevel/Neon/portal/Muse/Game Plan/apps.wearetnv.com', () => {
   const files = [
     new URL('../index.html', import.meta.url),
+    new URL('../manifest.json', import.meta.url),
     new URL('../card-core.mjs', import.meta.url),
     new URL('../netlify/edge-functions/og-share.js', import.meta.url),
     new URL('../netlify/functions/share-contact.mjs', import.meta.url),
