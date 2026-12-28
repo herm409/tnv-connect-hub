@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDShield | LegalShield Independent Associate</title>
+<style>
+    :root {
+      --fc-ground: #ece6da;
+      --fc-surface: #f7f2e9;
+      --fc-elevated: #fffdf9;
+      --fc-border: #e0d7c7;
+      --fc-ink: #10244a;
+      --fc-ink-soft: #3d4a63;
+      --fc-ink-muted: #556178;
+      --fc-cta: #e07b2a;
+      --fc-cta-hover: #cf6d1f;
+      --fc-accent-text: #9a4b10;
+      --fc-accent-bg: #f6e7d6;
+      --fc-ok-bg: #e7f3ec;
+      --fc-ok-ink: #155936;
+      --fc-warn-bg: #fbeee2;
+      --fc-warn-ink: #8c3d0d;
+      --fc-danger-bg: #fceae8;
+      --fc-danger-ink: #8f221b;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    .hidden { display: none !important; }
+
+    .door-page {
+      background: var(--fc-ground);
+      color: var(--fc-ink);
+      min-height: 100%;
+      padding: 0 0 40px;
+    }
+
+    .door-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 242, 233, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--fc-border);
+      padding: 12px 18px;
+    }
+
+    .door-topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+
+    .door-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fc-accent-text);
+      background: var(--fc-accent-bg);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .door-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .door-card {
+      background: var(--fc-surface);
+      border: 1px solid var(--fc-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px rgba(16, 36, 74, 0.07);
+    }
+
+    .door-eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fc-accent-text);
+    }
+
+    .door-problem {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--fc-ink-soft);
+      line-height: 1.5;
+    }
+
+    .door-h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.5vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--fc-ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      .door-h1 {
+        font-size: 26px;
+        line-height: 1.16;
+      }
+
+      .door-card {
+        padding: 20px 18px;
+      }
+    }
+
+    .door-lead {
+      margin: 0 0 20px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--fc-ink-soft);
+    }
+
+    .door-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--fc-cta);
+      color: var(--fc-ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      border: 2px solid var(--fc-cta);
+      box-shadow: 0 8px 20px rgba(224, 123, 42, 0.25);
+      transition: background 0.18s var(--ease-out), transform 0.15s var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .door-cta:hover {
+        background: var(--fc-cta-hover);
+        border-color: var(--fc-cta-hover);
+        transform: translateY(-1px);
+      }
+    }
+
+    .door-cta-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--fc-ink-muted);
+      text-align: center;
+    }
+
+    /* Deep Navy Video Plate */
+    .video-plate {
+      background: var(--fc-ink);
+      color: #f7f2e9;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 34px rgba(16, 36, 74, 0.18);
+    }
+
+    .video-plate .door-eyebrow {
+      color: #f4b27a;
+    }
+
+    .video-plate h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.2;
+      color: #fffdf9;
+    }
+
+    .video-plate p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: #d6dfee;
+      line-height: 1.55;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #09142b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Editorial Sections */
+    .section-h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--fc-ink);
+    }
+
+    .section-copy {
+      margin: 0 0 16px;
+      font-size: 16px;
+      color: var(--fc-ink-soft);
+      line-height: 1.6;
+    }
+
+    .fact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fact-item {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .fact-num {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--fc-ink);
+      color: #f7f2e9;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fact-body h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--fc-ink);
+    }
+
+    .fact-body p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--fc-ink-soft);
+      line-height: 1.55;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+
+    .stat-box {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 16px 14px;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--fc-ink);
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--fc-ink-soft);
+      margin: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .info-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fffdf9;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Interactive 60-Second Self-Check (Door 2) */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fc-accent-text);
+      margin-bottom: 12px;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-row {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fc-ink);
+      line-height: 1.45;
+    }
+
+    .quiz-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .q-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--fc-border);
+      background: var(--fc-surface);
+      color: var(--fc-ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-btn.selected {
+      background: var(--fc-ink);
+      border-color: var(--fc-ink);
+      color: #f7f2e9;
+    }
+
+    .quiz-result {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--fc-warn-bg);
+      border: 1px solid #e7c29f;
+      color: var(--fc-ink);
+    }
+
+    .quiz-result h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .quiz-result p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--fc-ink-soft);
+    }
+
+    /* Interactive Score Explorer (Door 2) */
+    .score-card {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .score-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .score-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--fc-ink);
+      line-height: 1;
+    }
+
+    .score-band {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--fc-accent-bg);
+      color: var(--fc-accent-text);
+    }
+
+    .score-slider {
+      width: 100%;
+      accent-color: var(--fc-cta);
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .band-chip {
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 8px;
+      background: var(--fc-surface);
+      border: 1px solid var(--fc-border);
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--fc-ink-soft);
+    }
+
+    .band-chip strong {
+      display: block;
+      color: var(--fc-ink);
+      font-size: 11px;
+    }
+
+    /* Expandable Flagged Items */
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .flag-box {
+      background: var(--fc-elevated);
+      border: 1px solid var(--fc-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .flag-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fc-ink);
+    }
+
+    .flag-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--fc-ink-soft);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Final CTA & Compliance Footer */
+    .final-cta-card {
+      background: var(--fc-ink);
+      color: #f7f2e9;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: left;
+    }
+
+    .final-cta-card h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1.18;
+      color: #fffdf9;
+    }
+
+    .final-cta-card p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: #d6dfee;
+    }
+
+    .final-cta-card .door-cta-note {
+      color: #c7d3e8;
+    }
+
+    .bottom-return {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .door-footer {
+      border-top: 1px solid var(--fc-border);
+      padding-top: 18px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--fc-ink-muted);
+    }
+
+    .door-footer p {
+      margin: 0 0 10px;
+    }
+
+    .door-footer strong {
+      color: var(--fc-ink);
+    }
+    /* Back to card: the same link the existing live doors use, in the page's navy for contrast on the light bar. */
+    .back-card { display: inline-flex; align-items: center; min-height: 44px; color: #10244a; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .back-card:hover { text-decoration: underline; }
+    .back-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: #10244a; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+</style>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style><style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+<body class="hl-shell hl-door-ids" data-door-slug="ids" data-ls-default-path="/identity">
+
+<main id="view-ids" class="door-page" aria-label="IDShield standalone door preview">
+  <div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="door-wrap">
+    <section class="door-card">
+      <p class="door-eyebrow">Identity &amp; Data Protection</p>
+      <p class="door-problem">Everyday phone habits and AI scams can steal your name without ever touching your credit score.</p>
+      <h1 class="door-h1">Stop Scammers Before They Use Your Stolen Info.</h1>
+      <p class="door-lead">Data breaches put your name, passwords, and accounts at risk every day. See how IDShield monitors your info and gives you a licensed private investigator if trouble hits.</p>
+      <a class="door-cta js-cta-link" href="#" data-ls-path="/identity">Set Up My IDShield Plan</a>
+      <p class="door-cta-note">Opens your independent associate enrollment page. Setup takes less than 5 minutes.</p>
+      <div class="fc-cta-stack" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request IDShield Options</a></div>
+    </section>
+    <section class="door-card">
+      <p class="door-eyebrow">What You Are Up Against</p>
+      <h2 class="section-h2">Why a credit score check is not enough</h2>
+      <p class="section-copy">You do not have to be rich to be a target. Public Wi-Fi, social posts, and everyday texts give scammers what they need.</p>
+      <ol class="fact-list">
+        <li class="fact-item">
+          <span class="fact-num">1</span>
+          <div class="fact-body">
+            <h3>3 seconds of audio can clone a voice</h3>
+            <p>A short clip from a voicemail or social video is enough for scammers to mimic a loved one in a fake family emergency call.</p>
+          </div>
+        </li>
+        <li class="fact-item">
+          <span class="fact-num">2</span>
+          <div class="fact-body">
+            <h3>Fake texts look completely real</h3>
+            <p>Old spelling mistakes are gone. AI writes clean texts that look like your bank, the IRS, or a delivery notice.</p>
+          </div>
+        </li>
+        <li class="fact-item">
+          <span class="fact-num">3</span>
+          <div class="fact-body">
+            <h3>60% of identity theft skips your credit report</h3>
+            <p>Medical theft, tax and benefit fraud, criminal identity theft, and child identity theft often never show up on a credit score.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="video-plate">
+      <p class="door-eyebrow">2-Minute Service Tour</p>
+      <h2>How IDShield Protects You</h2>
+      <p>See what is inside the app, how monitoring works, and what happens if your identity is ever used without your permission.</p>
+      <div class="pill-row">
+        <span class="info-pill">Dark Web Scan</span>
+        <span class="info-pill">Licensed Investigators</span>
+        <span class="info-pill">Spam &amp; SMS Alerts</span>
+        <span class="info-pill">Up to $3M Protection</span>
+      </div>
+    </section>
+    <section class="door-card">
+      <p class="door-eyebrow">What You Get</p>
+      <h2 class="section-h2">Full restoration handled for you</h2>
+      <p class="section-copy">Instead of spending months on hold trying to clear your own name, trained pros step in and do the heavy work.</p>
+      <ol class="fact-list">
+        <li class="fact-item">
+          <span class="fact-num">A</span>
+          <div class="fact-body">
+            <h3>Licensed Private Investigators</h3>
+            <p>Direct access to Licensed Private Investigators who work to restore your identity to its pre-theft status for as long as it takes.</p>
+          </div>
+        </li>
+        <li class="fact-item">
+          <span class="fact-num">B</span>
+          <div class="fact-body">
+            <h3>Up to $3 Million Fraud Protection Plan</h3>
+            <p>Covers eligible financial losses, unauthorized electronic fund transfers, lost wages, and initial legal consultation costs.</p>
+          </div>
+        </li>
+        <li class="fact-item">
+          <span class="fact-num">C</span>
+          <div class="fact-body">
+            <h3>Optional Legal Plan Pairing</h3>
+            <p>Pair IDShield with a legal plan if you also want a law firm ready to help with collection disputes or legal letters.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="final-cta-card">
+      <h2>Protect your name before someone else uses it</h2>
+      <p>Pick your individual or family plan in under 5 minutes on your independent associate enrollment page.</p>
+      <a class="door-cta js-cta-link" href="#" data-ls-path="/identity">Set Up My IDShield Plan</a>
+      <p class="door-cta-note">No extra forms here. Goes straight to official plan selection.</p>
+    </section>
+
+    <div class="bottom-return">
+      <a class="back-secondary" href="/" data-hl-back>Back to your associate's card</a>
+    </div>
+
+    <footer class="door-footer">
+      <p>Your Associate, LegalShield Independent Associate. Shared via Field Card. Individual results vary.</p>
+      <p><strong>Independent Associate with PPLSI.</strong> This page is shared by an independent associate with Pre-Paid Legal Services, Inc. (PPLSI) for informational purposes and is not an official corporate website.</p>
+      <p>IDShield is a product of Pre-Paid Legal Services, Inc. ("PPLSI") and provides access to identity theft protection and restoration services. Plans are available at individual or family rates. Some services provided under the plan by third-party providers are subject to change without notice. All Licensed Private Investigators are licensed in the state of Oklahoma. An Identity Fraud Protection Plan ("Plan") is issued through a nationally recognized carrier. PPLSI is not an insurance carrier. See a Plan for complete terms, coverage, conditions, limitations, and eligible family members.</p>
+    </footer>
+  </div>
+
+
+<section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Request Your IDShield Plan Options</h2>
+  <p class="hl-form-sub">Share your best contact below and your associate will send you the individual and family details.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+</main>
+<script>
+var DOOR_SLUG = "ids";
+var FORM_KEY = "idshield";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Request Your IDShield Plan Options"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+</html>

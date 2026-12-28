@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parents | LegalShield Independent Associate</title>
+<style>
+
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --studio-bg: #111214;
+    --studio-bar: #181a1f;
+    --studio-border: rgba(255, 255, 255, 0.11);
+    --studio-ink: #f4f4f6;
+    --studio-muted: #a1a6b3;
+    --studio-pill: #23262e;
+    --studio-active: #f4f4f6;
+    --studio-active-ink: #111214;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--studio-bg);
+    color: var(--studio-ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100dvh;
+  }
+
+  button, a {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid #e2b459;
+    outline-offset: 2px;
+  }
+
+  /* Shared Door Utilities */
+  .door-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    min-height: 54px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .route-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .avatar-frame {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #27272f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: #ffffff;
+    transition: border-radius 180ms var(--ease-out);
+  }
+  .avatar-frame.is-circle {
+    border-radius: 999px;
+  }
+  .avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 20px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out);
+  }
+  .cta-primary:active {
+    transform: scale(0.98);
+  }
+  .cta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .back-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .device-shell.is-desktop .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .video-card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #09090d;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-cap {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* =====================================================
+     DOOR 3: PARENTS (/parents)
+     Calm linen + deep forest charcoal, Fraunces + Plus Jakarta Sans
+     ===================================================== */
+  .door-parents {
+    background: #f5f3ef;
+    color: #1a211f;
+  }
+  .door-parents .door-topbar {
+    background: rgba(245, 243, 239, 0.94);
+    border-bottom: 1px solid #e0dcd3;
+  }
+  .door-parents .back-link {
+    background: #ffffff;
+    color: #1a211f;
+    border: 1px solid #d5d0c6;
+  }
+  .door-parents .route-badge {
+    background: #e6e2d9;
+    color: #3d4845;
+  }
+  .par-hero {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px 18px 26px;
+    background-color: #1c2523;
+    background-image: linear-gradient(180deg, rgba(20, 28, 26, 0.35) 0%, rgba(16, 23, 21, 0.88) 72%, rgba(16, 23, 21, 0.96) 100%), url("/doors/parents-hero.webp");
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+  }
+  .par-hero-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .par-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #cfe3dc;
+    margin-bottom: 8px;
+  }
+  .par-h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 30px;
+    line-height: 1.16;
+    font-weight: 500;
+    margin: 0 0 12px;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+  .par-hero-lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e6efec;
+    margin: 0;
+  }
+  .par-hero .cta-primary {
+    background: #ffffff;
+    color: #16211e;
+  }
+  .par-hero .back-secondary {
+    color: #dce8e4;
+  }
+
+  .par-body {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 18px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .par-h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 23px;
+    line-height: 1.24;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: #1a211f;
+  }
+  .par-lead {
+    font-size: 15px;
+    line-height: 1.62;
+    color: #36403d;
+    margin: 0;
+  }
+  .par-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .device-shell.is-desktop .par-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .par-card {
+    background: #ffffff;
+    border: 1px solid #e0dcd3;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .par-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #1c2523;
+  }
+  .par-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #414b48;
+    margin: 0;
+  }
+  .par-cover-box {
+    background: #eae6df;
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .par-cta-box {
+    background: #1c2523;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 20px 18px;
+  }
+  .par-cta-box .par-h2 { color: #ffffff; }
+  .par-cta-box .par-lead { color: #dce8e4; }
+  .par-assoc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .par-assoc-name { font-size: 15px; font-weight: 700; color: #ffffff; }
+  .par-assoc-role { font-size: 12px; color: #cfe3dc; }
+  .par-cta-box .cta-primary {
+    background: #ffffff;
+    color: #16211e;
+  }
+  .par-cta-box .back-secondary {
+    color: #dce8e4;
+  }
+  .par-footer {
+    border-top: 1px solid #dcd7cd;
+    padding-top: 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #4d5754;
+  }
+
+  /* Back to card: the same link the existing live doors use (Solutions App and Make-A-Will top bar). */
+  .back-card { color: #1c2523; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }@media (hover: hover) and (pointer: fine) { .back-card:hover { text-decoration: underline; } }
+
+.door-panel { display: block; }
+</style>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style><style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<style id="fc-audit-fixes">.back-card{display:inline-flex;align-items:center;min-height:44px}</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+<body class="hl-shell hl-door-parents" data-door-slug="parents" data-ls-default-path="/">
+
+<main>
+<article aria-labelledby="tab-parents" class="door-panel door-parents" id="panel-parents">
+<div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+
+<section class="par-hero">
+<div class="par-hero-inner">
+<div class="par-eyebrow">For Parents of College Students</div>
+<h1 class="par-h1">See How Your Student Builds Real Skills With Trusted Mentors.</h1>
+<p class="par-hero-lead">You want your student focused on school and surrounded by good people, not hype. Get a plain 10-minute walkthrough of what this PPLSI student community is and how it works.</p>
+<div class="cta-row">
+<div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request a 10-Minute Walkthrough</a></div>
+<a class="back-secondary" href="/" data-hl-back>Back to your associate's card</a>
+</div>
+</div>
+</section>
+<div class="par-body">
+<section id="par-fear">
+<h2 class="par-h2">Your skepticism is rational.</h2>
+<p class="par-lead">Good parents check the fine print before they trust anyone with their child's future. You should not have to put your student in the middle to get straight answers. There is no signup form on this page and zero pressure.</p>
+</section>
+<section id="par-life">
+<h2 class="par-h2">The student signs it. The parent pays it.</h2>
+<p class="par-lead">Four ordinary nights that turn expensive fast when nobody has a lawyer on call:</p>
+<div class="par-grid">
+<div class="par-card">
+<h3>Lease night</h3>
+<p>An off-campus apartment lease with hidden fees, deposit traps, or co-signer risk.</p>
+</div>
+<div class="par-card">
+<h3>Traffic ticket</h3>
+<p>One moving violation that raises family auto insurance for years if handled poorly.</p>
+</div>
+<div class="par-card">
+<h3>Collector text</h3>
+<p>A surprise medical or utility bill sent to collections while your student is away at school.</p>
+</div>
+<div class="par-card">
+<h3>Identity scare</h3>
+<p>A leaked password, breached school portal, or misused SSN before their first job search.</p>
+</div>
+</div>
+</section>
+<section class="par-cover-box" id="par-cover">
+<h2 class="par-h2">A parent plan can cover the student and cover you both.</h2>
+<p class="par-lead">Select family legal plans can cover a never-married, full-time college student dependent up to age 26. IDShield family coverage is its own separate contract. We never guess or invent prices here. We confirm the exact plan and contract for your state on a quick walkthrough.</p>
+</section>
+<section class="par-cta-box" id="par-close">
+<div class="par-assoc">
+<span class="avatar-frame js-avatar is-circle">
+<img alt="Your Associate" onerror="if(this.parentNode){this.parentNode.textContent='--';}" src="" data-assoc-photo/>
+</span>
+<div>
+<div class="par-assoc-name">Your Associate</div>
+<div class="par-assoc-role">LegalShield Independent Associate</div>
+</div>
+</div>
+<h2 class="par-h2">Get plain answers in ten minutes.</h2>
+<p class="par-lead">Ask your toughest questions directly. Your text goes straight to your associate, and this page does not collect your number.</p>
+<div class="cta-row">
+<div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request a 10-Minute Walkthrough</a></div>
+<a class="back-secondary" href="/" data-hl-back>Back to your associate's card</a>
+</div>
+</section>
+<footer class="par-footer">
+Your Associate, LegalShield Independent Associate. Shared via Field Card. Individual results vary. See a contract for plan details, waiting periods, exclusions, and cancellation terms. Legal services are provided by a network of provider law firms, not by PPLSI or its independent associates.
+          </footer>
+</div>
+</article>
+
+<section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Request a Quick Parent Walkthrough</h2>
+  <p class="hl-form-sub">Tap Text or Email below and your associate will follow up with plain answers.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+</main>
+<script>
+var DOOR_SLUG = "parents";
+var FORM_KEY = "legal_and_estate";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Request a Quick Parent Walkthrough"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+</html>

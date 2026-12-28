@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Solutions App | Shared by Your Associate</title>
+
+    <!-- Social Sharing Tags (Open Graph) -->
+    <meta property="og:title" content="Life's Solutions App | The Solutions App">
+    <meta property="og:description"
+        content="Everyday legal questions should not leave you guessing. Download the free Solutions App.">
+    <meta property="og:image" content="https://connect.wearetnv.com/connect-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Data -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Life's Solutions App | The Solutions App">
+    <meta name="twitter:description"
+        content="Everyday legal questions should not leave you guessing. Download the free Solutions App.">
+    <meta name="twitter:image" content="https://connect.wearetnv.com/connect-share.png">
+    
+
+    <link rel="stylesheet" href="/solutions/solutions.css">
+
+    <style>
+        /* Custom styles for the phone mockup that Tailwind doesn't cover by default */
+        .phone-mockup-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .blob-bg {
+            background: linear-gradient(to top right, #e0e7ff, #f3e8ff);
+        }
+        /* Field Card door additions */
+        .fc-initials {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; border-radius: 9999px;
+            background: #4d2c91; color: #fff; font-weight: 800; font-size: 11px;
+            letter-spacing: 0.02em; flex-shrink: 0;
+        }
+        .fc-jumps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px 12px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; -webkit-overflow-scrolling: touch; }
+        .fc-jumps a { flex: 0 0 auto; text-align: center; white-space: nowrap; font-size: 12.5px; font-weight: 700; color: #4d2c91; text-decoration: none; padding: 6px 10px; border-radius: 8px; background: #eef2ff; }
+        .fc-jumps a.fc-jump-cta { background: #4d2c91; color: #fff; }
+        @media (min-width: 768px) { .fc-jumps { justify-content: center; gap: 10px; } .fc-jumps a { flex: 0 0 auto; } }
+        .fc-back { color: #fde68a; font-weight: 700; text-decoration: none; white-space: nowrap; }@media (hover: hover) and (pointer: fine) { .fc-back:hover { text-decoration: underline; } }
+        section[id], #situations { scroll-margin-top: 150px; }
+    </style>
+    <style id="tnv-vname-css">
+        .when-named:has(.viewer-name:empty) { display: none !important; }
+        html.has-vname .when-unnamed { display: none !important; }
+        html.has-vname .when-named:not(.when-no-agency) { display: revert !important; }
+        html.has-vname .when-named.flex { display: flex !important; }
+        html.has-vname .when-named.inline-flex { display: inline-flex !important; }
+        html.has-vname .when-named.block { display: block !important; }
+        html.has-vname .when-named.inline { display: inline !important; }
+        html.has-vname .viewer-name:empty::before { content: var(--tnv-vname); }
+    </style>
+    <script>
+    (function () {
+      function viewerFirstName() {
+        try {
+          var p = new URLSearchParams(location.search);
+          var raw = String(p.get('vName') || p.get('first') || '').trim();
+          var clean = raw.replace(/[<>&"]/g, '').replace(/\s+/g, ' ').slice(0, 40);
+          if (!clean || !/^[A-Za-z][A-Za-z .'\-]{0,39}$/.test(clean)) return '';
+          return clean;
+        } catch (e) { return ''; }
+      }
+      window.__tnvViewerFirstName = viewerFirstName;
+      window.__tnvPaintViewerName = function () {
+        var name = viewerFirstName();
+        document.querySelectorAll('.when-unnamed').forEach(function (el) {
+          el.classList.toggle('hidden', !!name);
+        });
+        document.querySelectorAll('.viewer-name').forEach(function (el) { el.textContent = name; });
+        document.querySelectorAll('.when-named').forEach(function (el) {
+          if (el.classList.contains('when-no-agency')) return;
+          el.classList.toggle('hidden', !name);
+        });
+      };
+      var name = viewerFirstName();
+      if (name) {
+        document.documentElement.classList.add('has-vname');
+        document.documentElement.style.setProperty('--tnv-vname', JSON.stringify(name));
+      }
+    })();
+    </script>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style>
+<style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<style id="fc-audit-fixes">#associate-phone-link{min-width:44px;justify-content:center}#associate-banner a,.fc-back,#mobile-menu-btn,.fc-jumps a,.category-tab-btn,footer a{display:inline-flex;align-items:center;min-height:44px}#mobile-menu-btn{justify-content:center;min-width:44px}footer a{min-height:44px}button.rounded-full{min-height:44px}[id^=slide-dot-]{width:44px!important;height:44px!important;background-clip:content-box!important;border:17px solid transparent;box-sizing:border-box}</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+
+<body class="hl-shell hl-door-solutions bg-slate-50 font-sans text-slate-900" data-door-slug="solutions" data-ls-default-path="/">
+<main>
+
+    <div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+    <nav class="hl-subnav" aria-label="On this page">
+      <div class="hl-subnav-inner">
+        <a href="#situations">Common Situations</a>
+        <a href="#diagnostic">Situations Picker</a>
+        <a href="#features">Benefits</a>
+        <a href="#stories">Stories</a>
+        <a href="#download" class="hl-subnav-cta">Download Free</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero-section" class="pt-32 pb-16 lg:pt-40 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+            <!-- Hero Content -->
+            <div class="flex-1 text-center lg:text-left z-10">
+                <span
+                    class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-[#4d2c91] font-semibold text-sm mb-6 tracking-wide uppercase">
+                    Free Legal &amp; ID App
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                    Get Everyday Legal Answers Right From Your Phone.
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    When a ticket, contract, or landlord question hits, searching online leaves you guessing. Download the free Solutions App to explore your options with PPLSI at your own pace.
+                </p>
+                <script>if (window.__tnvPaintViewerName) window.__tnvPaintViewerName();</script>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a data-download-cta data-app-download href="#" data-ls-path="/" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center justify-center gap-2 bg-[#4d2c91] hover:bg-[#3a216e] text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></svg>
+                        Download the Free App
+                    </a>
+                    <a href="#situations"
+                        class="flex items-center justify-center gap-2 bg-white border-2 border-slate-200 hover:border-[#4d2c91] text-slate-700 hover:text-[#4d2c91] px-8 py-4 rounded-full font-bold text-lg transition">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg>
+                        See Common Situations
+                    </a>
+                </div>
+
+                <p class="fc-cta-help mt-6">Questions? Reach <span class="fc-assoc-first">your associate</span> directly.</p>
+                <div class="fc-cta-stack" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Ask your associate About the App</a></div>
+
+                <!-- Social Proof Bar -->
+                <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <svg class="w-5 h-5 text-[#4d2c91] mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></svg>
+                        <div>
+                            <div class="font-bold text-slate-800 text-sm">Free to Download</div>
+                            <div class="text-xs text-slate-500">Explore the app with no commitment</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <svg class="w-5 h-5 text-[#4d2c91] mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/> <line x1="2" x2="22" y1="10" y2="10"/> <path d="M6 14h2"/></svg>
+                        <div>
+                            <div class="font-bold text-slate-800 text-sm">No Credit Card Required</div>
+                            <div class="text-xs text-slate-500">Browse resources at your own pace</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <svg class="w-5 h-5 text-[#4d2c91] mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/> <path d="M12 18h.01"/></svg>
+                        <div>
+                            <div class="font-bold text-slate-800 text-sm">On Your Phone</div>
+                            <div class="text-xs text-slate-500">Ready whenever a question comes up</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image / Phone Mockup -->
+            <div class="flex-1 relative w-full max-w-md lg:max-w-full flex justify-center lg:justify-end">
+                <!-- Decorative blob -->
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] blob-bg rounded-full blur-3xl -z-10 opacity-70">
+                </div>
+
+                <!-- REPLACED: Image File -->
+                <!-- Make sure your file is named "app.png" and is in the same folder -->
+                <img src="/doors/solutions-app.webp" alt="The Solutions App Interface"
+                    class="relative mx-auto w-[300px] h-auto rounded-[2.5rem] shadow-2xl phone-mockup-shadow z-10">
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Types of People Section -->
+    <section id="situations" class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider text-indigo-600 uppercase px-3 py-1 rounded-full bg-indigo-50">Access is Power</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-3">Everyday Situations Happen When You Least Expect Them.</h2>
+                <p class="text-slate-500 text-base max-w-2xl mx-auto">Most people stay quiet or guess their way through everyday legal questions because they do not know where to turn. Here is how having access to a provider law firm changes your starting point.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Row headers (desktop only) -->
+                <div class="hidden md:grid grid-cols-3 gap-4 mb-2">
+                    <div class="text-sm font-bold text-slate-600 uppercase tracking-wide text-center">The Situation</div>
+                    <div class="text-sm font-bold text-rose-700 uppercase tracking-wide text-center">Without Access</div>
+                    <div class="text-sm font-bold text-emerald-700 uppercase tracking-wide text-center">With Access</div>
+                </div>
+
+                <!-- Comparison rows -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+                        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-[#4d2c91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/> <circle cx="7" cy="17" r="2"/> <path d="M9 17h6"/> <circle cx="17" cy="17" r="2"/></svg></div>
+                        Pulled Over / Speeding Ticket
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-rose-500 font-bold mt-0.5">✗</span>
+                        <span class="text-slate-600">Pay the fine without knowing your options or what to ask.</span>
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">Talk with a provider lawyer about your options before you decide what to do.</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+                        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-[#4d2c91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+                        Landlord Keeps Your Deposit
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-rose-500 font-bold mt-0.5">✗</span>
+                        <span class="text-slate-600">Walk away frustrated because you are unsure how to respond.</span>
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">Ask a provider lawyer about your rights and request a review or letter when covered.</span>
+                    </div>
+                </div>
+
+                <div data-mobile-hidden class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+                        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-[#4d2c91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg></div>
+                        Asked to Sign a Contract
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-rose-500 font-bold mt-0.5">✗</span>
+                        <span class="text-slate-600">Sign the paperwork and hope there are no hidden terms.</span>
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">Have a provider lawyer review personal contracts before you sign.</span>
+                    </div>
+                </div>
+
+                <div data-mobile-hidden class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+                        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-[#4d2c91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h6v6"/> <path d="m22 7-8.5 8.5-5-5L2 17"/></svg></div>
+                        Error on Your Credit Report
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-rose-500 font-bold mt-0.5">✗</span>
+                        <span class="text-slate-600">Leave an inaccurate item sitting on your report because disputing it feels overwhelming.</span>
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">Get guidance from a provider lawyer on how to dispute inaccurate items.</span>
+                    </div>
+                </div>
+
+                <div data-mobile-hidden class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+                        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-[#4d2c91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17V5a2 2 0 0 0-2-2H4"/> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></div>
+                        No Will or Estate Plan
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-rose-500 font-bold mt-0.5">✗</span>
+                        <span class="text-slate-600">Put it off year after year because you do not know where to start.</span>
+                    </div>
+                    <div class="flex items-start gap-2 text-sm">
+                        <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">Start your standard Will through your membership with help from your provider law firm.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile "See More" Button -->
+            <div class="md:hidden text-center mt-6">
+                <button onclick="document.querySelectorAll('[data-mobile-hidden]').forEach(el => { el.classList.remove('hidden'); el.classList.add('grid'); }); this.parentElement.remove();" class="inline-flex items-center gap-2 text-[#4d2c91] font-bold bg-indigo-50 px-6 py-2 rounded-full border border-indigo-100">
+                    See 3 More Examples <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+            </div>
+
+            <div class="text-center mt-10">
+                <p class="text-slate-500 text-sm mb-4">The difference isn't money. It's knowing you have somewhere to turn.</p>
+                <a data-download-cta data-app-download href="#" data-ls-path="/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#4d2c91] hover:bg-[#3a216e] text-white px-8 py-3 rounded-full font-bold transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></svg>
+                    Download the Free App
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnostic Assessment Section -->
+    <section id="diagnostic" class="py-16 bg-gradient-to-b from-slate-50 to-indigo-50/50 border-t border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="p-6 sm:p-10">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span
+                            class="text-xs font-bold tracking-wider text-indigo-600 uppercase px-3 py-1 rounded-full bg-indigo-50">Access
+                            is Power</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Tap a Situation You Have Seen Before.</h2>
+                        <p class="text-slate-500 mt-2 text-sm sm:text-base">Select any everyday life event below to see why it is a
+                            legal question and how having access to a provider law firm through PPLSI
+                            can help you navigate it.</p>
+                    </div>
+
+                    <!-- Category Tabs -->
+                    <div class="flex flex-wrap justify-center gap-2 mb-8 border-b border-slate-100 pb-6">
+                        <button onclick="switchCategory('auto')" id="tab-auto"
+                            class="category-tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition bg-[#4d2c91] text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/> <circle cx="7" cy="17" r="2"/> <path d="M9 17h6"/> <circle cx="17" cy="17" r="2"/></svg> Auto & Traffic
+                        </button>
+                        <button onclick="switchCategory('home')" id="tab-home"
+                            class="category-tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Home & Rental
+                        </button>
+                        <button onclick="switchCategory('money')" id="tab-money"
+                            class="category-tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/> <line x1="2" x2="22" y1="10" y2="10"/> <path d="M6 14h2"/></svg> Money & Billing
+                        </button>
+                        <button onclick="switchCategory('family')" id="tab-family"
+                            class="category-tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg> Family & Estate
+                        </button>
+                    </div>
+
+                    <!-- Interactive Play Area -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                        <!-- Left Panel: Issues List -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <h3 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-2">Everyday Life Events
+                                (Tap to see why it matters)</h3>
+
+                            <!-- Auto Issues -->
+                            <div id="issues-auto" class="category-issues space-y-3">
+                                <button onclick="selectScenario('speeding')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="M12 8v4"/> <path d="M12 16h.01"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">Got a Speeding
+                                                Ticket</div>
+                                            <div class="text-xs text-slate-500">Unjust fines, license points, &
+                                                insurance spikes</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                                <button onclick="selectScenario('fender_bender')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/> <circle cx="7" cy="17" r="2"/> <path d="M9 17h6"/> <circle cx="17" cy="17" r="2"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">Fender Bender
+                                                Dispute</div>
+                                            <div class="text-xs text-slate-500">Insurance pushback and liability
+                                                determination</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Home Issues -->
+                            <div id="issues-home" class="category-issues hidden space-y-3">
+                                <button onclick="selectScenario('deposit')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">Unreturned
+                                                Security Deposit</div>
+                                            <div class="text-xs text-slate-500">Landlord holds money arbitrarily after
+                                                moving out</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                                <button onclick="selectScenario('repair')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">Contractor
+                                                Abandoned Repairs</div>
+                                            <div class="text-xs text-slate-500">Paid upfront, but contractor refuses to
+                                                finish work</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Money Issues -->
+                            <div id="issues-money" class="category-issues hidden space-y-3">
+                                <button onclick="selectScenario('gym_contract')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">Unfair
+                                                Gym/Service Contract</div>
+                                            <div class="text-xs text-slate-500">Refusing to let you cancel or charging
+                                                hidden fees</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                                <button onclick="selectScenario('credit')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/> <line x1="2" x2="22" y1="10" y2="10"/> <path d="M6 14h2"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">Inaccurate Credit
+                                                Report Item</div>
+                                            <div class="text-xs text-slate-500">Errors driving up your interest rates on
+                                                loans</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Family Issues -->
+                            <div id="issues-family" class="category-issues hidden space-y-3">
+                                <button onclick="selectScenario('will')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17V5a2 2 0 0 0-2-2H4"/> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">No Will or Estate
+                                                Plan</div>
+                                            <div class="text-xs text-slate-500">Leaving assets and guardianship of kids
+                                                to the state</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                                <button onclick="selectScenario('probate')"
+                                    class="scenario-btn w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-[#4d2c91] text-left transition bg-slate-50 hover:bg-indigo-50/20 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg></div>
+                                        <div>
+                                            <div class="font-bold text-slate-800 text-sm sm:text-base">Unresolved
+                                                Probate/Inheritance</div>
+                                            <div class="text-xs text-slate-500">Navigating complex state asset divisions
+                                                after loss</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-[#4d2c91] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Dynamic Cost Calculation & Educational Tease -->
+                        <div
+                            class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                            <div id="calc-intro" class="space-y-4 my-auto text-center py-8">
+                                <svg class="w-12 h-12 text-slate-400 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/> <line x1="8" x2="16" y1="6" y2="6"/> <line x1="16" x2="16" y1="14" y2="18"/> <path d="M16 10h.01"/> <path d="M12 10h.01"/> <path d="M8 10h.01"/> <path d="M12 14h.01"/> <path d="M8 14h.01"/> <path d="M12 18h.01"/> <path d="M8 18h.01"/></svg>
+                                <h4 class="font-bold text-slate-800 text-lg">Why This Matters</h4>
+                                <p class="text-slate-500 text-sm">Select any everyday situation on the left. We will explain
+                                    why it is a legal question and how having access to a provider law firm can help.</p>
+                            </div>
+
+                            <!-- Result Card (Initially Hidden) -->
+                            <div id="calc-result-container"
+                                class="hidden flex-1 flex flex-col justify-between h-full space-y-6">
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <h4 id="calc-title" class="font-bold text-[#4d2c91] text-lg">Scenario Name</h4>
+                                        <span
+                                            class="text-[10px] font-bold tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded uppercase">Everyday Situation</span>
+                                    </div>
+
+                                    <div class="border-t border-slate-200 pt-3 pb-2">
+                                        <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Why This Matters</p>
+                                        <p id="calc-description" class="text-sm text-slate-600 leading-relaxed">Select a scenario to see the hidden impact.</p>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                        <div class="text-xs text-[#4d2c91] uppercase tracking-wide font-semibold mb-1">How Access Helps</div>
+                                        <p id="calc-cost-lawyer" class="text-sm text-slate-700 leading-relaxed"></p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4 pt-4 border-t border-slate-200">
+                                    <button onclick="resetCalculator()"
+                                        class="w-full text-xs text-slate-500 hover:text-slate-800 underline font-semibold text-center block">
+                                        Reset & Try Another Scenario
+                                    </button>
+
+                                    <a data-download-cta data-app-download href="#" data-ls-path="/" target="_blank" rel="noopener noreferrer"
+                                        class="diag-cta-btn flex items-center justify-center gap-2 bg-[#4d2c91] hover:bg-[#3a216e] text-white py-3 rounded-xl font-bold text-sm transition shadow-lg hover:shadow-xl w-full">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></svg>
+                                        Download the Free App
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Everyday Situations. One Place to Call.</h2>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-6">
+                    This is what people use it for: situations that happen every day, to everyday people.
+                </p>
+                <div class="space-y-1">
+                    <p class="text-lg md:text-xl font-bold text-slate-600 uppercase tracking-wide">Access expert help
+                        for</p>
+                    <div class="h-10 flex items-center justify-center">
+                        <span id="feature-text-rotator"
+                            class="text-2xl md:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#4d2c91] to-indigo-600 font-black transition-all duration-300">Traffic
+                            Tickets</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Deck -->
+            <div class="max-w-4xl mx-auto">
+                <div class="relative overflow-hidden min-h-[260px] sm:min-h-[160px]">
+
+                    <!-- Slide 1 -->
+                    <div id="feature-slide-0"
+                        class="feature-slide grid grid-cols-1 sm:grid-cols-2 gap-4 transition-all duration-500 opacity-100 scale-100">
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/> <circle cx="7" cy="17" r="2"/> <path d="M9 17h6"/> <circle cx="17" cy="17" r="2"/></svg></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-slate-800 text-sm sm:text-base">Traffic Stops</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded uppercase tracking-wide">Most Used</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Know your options and what to ask after a traffic stop</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M12 9v4"/> <path d="M12 17h.01"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Traffic Tickets</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Talk with a provider lawyer about a ticket before you decide what to do</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="M12 8v4"/> <path d="M12 16h.01"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">IRS Audits</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Have a provider law firm to call when an IRS letter arrives</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/> <path d="M17 5H9.5a1 1 0 0 0 0 7h5a1 1 0 0 1 0 7H6"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Unfair Fines</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Ask about fees and administrative charges that feel wrong</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div id="feature-slide-1"
+                        class="feature-slide hidden grid grid-cols-1 sm:grid-cols-2 gap-4 transition-all duration-500 opacity-0 scale-95 absolute w-full top-0">
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17V5a2 2 0 0 0-2-2H4"/> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-slate-800 text-sm sm:text-base">Wills & Estates</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded uppercase tracking-wide">Most Used</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Start your standard Will with help from your provider law firm</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Child Custody</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Ask a provider lawyer about custody questions</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Child Support</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Talk through child support questions with a provider lawyer</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Rights Violations</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Ask a provider lawyer about your rights when something feels unfair</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div id="feature-slide-2"
+                        class="feature-slide hidden grid grid-cols-1 sm:grid-cols-2 gap-4 transition-all duration-500 opacity-0 scale-95 absolute w-full top-0">
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h6v6"/> <path d="m22 7-8.5 8.5-5-5L2 17"/></svg></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-slate-800 text-sm sm:text-base">Credit Score Issues</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded uppercase tracking-wide">Most Used</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Get guidance on disputing inaccurate items on your credit report</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Contract Disputes</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Have personal contracts reviewed before you sign</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Insurance Claims</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Ask a provider lawyer about an insurance claim before you respond</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91] flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Landlord Issues</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Ask about lease, rent, and maintenance questions with your landlord</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div id="feature-slide-3"
+                        class="feature-slide hidden grid grid-cols-1 sm:grid-cols-2 gap-4 transition-all duration-500 opacity-0 scale-95 absolute w-full top-0">
+                        <div
+                            class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div
+                                class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91]">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/> <path d="M12 17h.01"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Legal Questions</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Ask a provider lawyer about personal legal questions</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div
+                                class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91]">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16h.01"/> <path d="M12 8v4"/> <path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Harassment</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Get guidance when collection calls keep coming</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div
+                                class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center text-[#4d2c91]">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 21 9.6-9.6"/> <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"/> <circle cx="15.5" cy="7.5" r="5.5"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Security Deposits</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Ask about your options when a deposit is withheld</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-sm hover:shadow-md transition text-[#4d2c91]">
+                            <div class="h-10 w-10 rounded-full bg-indigo-50 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></svg></div>
+                            <div>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">And MUCH MORE!</span>
+                                <p class="text-xs text-slate-500 mt-0.5">Register free to explore every single feature
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slide Dots -->
+                <div class="flex justify-center gap-2 mt-6">
+                    <button onclick="gotoSlide(0)" id="slide-dot-0" aria-label="Show slide 1"
+                        class="w-2.5 h-2.5 rounded-full bg-[#4d2c91] transition-all"></button>
+                    <button onclick="gotoSlide(1)" id="slide-dot-1" aria-label="Show slide 2"
+                        class="w-2.5 h-2.5 rounded-full bg-slate-200 transition-all"></button>
+                    <button onclick="gotoSlide(2)" id="slide-dot-2" aria-label="Show slide 3"
+                        class="w-2.5 h-2.5 rounded-full bg-slate-200 transition-all"></button>
+                    <button onclick="gotoSlide(3)" id="slide-dot-3" aria-label="Show slide 4"
+                        class="w-2.5 h-2.5 rounded-full bg-slate-200 transition-all"></button>
+                </div>
+                <div class="text-center mt-3 text-xs text-slate-600 font-medium">
+                    Click dots to explore features
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Stories Section -->
+    <section id="stories" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Real People. Everyday Situations.</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    These aren't rare or extreme cases. Could any of these happen to you? Watch how everyday people handled everyday problems because they had a provider law firm to call.
+                </p>
+            </div>
+
+            <!-- Social Proof Banner -->
+            <div class="flex items-center justify-center gap-3 mb-12 py-4 px-6 bg-indigo-50 rounded-2xl border border-indigo-100 max-w-2xl mx-auto">
+                <svg class="w-5 h-5 text-[#4d2c91] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg>
+                <p class="text-sm text-slate-700 font-medium">Everyday people, everyday situations, and <strong class="text-[#4d2c91]">a provider law firm to call</strong> when a question comes up.</p>
+            </div>
+
+            <div class="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 md:overflow-visible md:pb-0 md:snap-none [&>div]:min-w-[85vw] sm:[&>div]:min-w-[350px] md:[&>div]:min-w-0 [&>div]:snap-center hide-scrollbar" tabindex="0" role="region" aria-label="Member stories">
+
+                <!-- Video 1: Traffic Stop (Vimeo) -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video bg-slate-800">
+                        <iframe loading="lazy" src="https://player.vimeo.com/video/719086132" title="24/7 Emergency Access"
+                            class="absolute top-0 left-0 w-full h-full" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-slate-900 leading-tight">Pulled Over for No Reason</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-indigo-100 text-[#4d2c91] rounded-full whitespace-nowrap ml-2">Traffic Life Event</span>
+                        </div>
+                        <p class="text-slate-500 text-sm">She was profiled and pulled over unfairly, and she had a provider law firm to call about that stop.</p>
+                    </div>
+                </div>
+
+                <!-- Video 2: Car Repair (Vimeo) -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video bg-slate-800">
+                        <iframe loading="lazy" src="https://player.vimeo.com/video/1114295292" title="Car Repair"
+                            class="absolute top-0 left-0 w-full h-full" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-slate-900 leading-tight">The Mechanic Who Wouldn't Fix the Car</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-indigo-100 text-[#4d2c91] rounded-full whitespace-nowrap ml-2">Auto Life Event</span>
+                        </div>
+                        <p class="text-slate-500 text-sm">He got the runaround for weeks, then had a provider law firm to call about the repair.</p>
+                    </div>
+                </div>
+
+                <!-- Video 3: Cell Phone Bill (Vimeo) -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video bg-slate-800">
+                        <iframe loading="lazy" src="https://player.vimeo.com/video/1092527092" title="Cell Phone Bill"
+                            class="absolute top-0 left-0 w-full h-full" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-slate-900 leading-tight">Overbilled by His Carrier</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-indigo-100 text-[#4d2c91] rounded-full whitespace-nowrap ml-2">Billing Life Event</span>
+                        </div>
+                        <p class="text-slate-500 text-sm">A cell phone carrier charged him money he never owed, and an attorney from his provider law firm stepped in to help.</p>
+                    </div>
+                </div>
+
+                <!-- Video 4: Credit Repair (Vimeo) -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video bg-slate-800">
+                        <iframe loading="lazy" src="https://player.vimeo.com/video/834802882" title="They Saved My Credit"
+                            class="absolute top-0 left-0 w-full h-full" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-slate-900 leading-tight">They Tried to Destroy His Credit</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-indigo-100 text-[#4d2c91] rounded-full whitespace-nowrap ml-2">Credit Life Event</span>
+                        </div>
+                        <p class="text-slate-500 text-sm">A company billed him incorrectly and threatened his credit score, but attorneys stepped in before the damage was done.</p>
+                    </div>
+                </div>
+
+                <!-- Video 5: Money Recovered (Vimeo) -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video bg-slate-800">
+                        <iframe loading="lazy" src="https://player.vimeo.com/video/1095022403" title="Money Recovered"
+                            class="absolute top-0 left-0 w-full h-full" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-slate-900 leading-tight">Money Taken from His Account</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-indigo-100 text-[#4d2c91] rounded-full whitespace-nowrap ml-2">Recovery Life Event</span>
+                        </div>
+                        <p class="text-slate-500 text-sm">Money was taken without his knowledge, and he had IDShield and his provider law firm with PPLSI to turn to.</p>
+                    </div>
+                </div>
+
+                <!-- Video 6: Travel (Vimeo) -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video bg-slate-800">
+                        <iframe loading="lazy" src="https://player.vimeo.com/video/862528211" title="Airline Issues"
+                            class="absolute top-0 left-0 w-full h-full" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-slate-900 leading-tight">Airline Lost His Luggage</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-indigo-100 text-[#4d2c91] rounded-full whitespace-nowrap ml-2">Travel Life Event</span>
+                        </div>
+                        <p class="text-slate-500 text-sm">The airline kept stalling on his lost luggage claim, and he had a provider law firm to call about it.</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Swipe Indicator (Mobile Only) -->
+            <div class="md:hidden text-center mt-4 text-slate-600 text-xs flex items-center justify-center gap-1 font-medium">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17-5-5 5-5"/> <path d="m18 17-5-5 5-5"/></svg> Swipe to see more stories <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 17 5-5-5-5"/> <path d="m13 17 5-5-5-5"/></svg>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-slate-500 italic mb-6">"It's like having a law firm in the palm of your hand."</p>
+                <a data-download-cta data-app-download href="#" data-ls-path="/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 bg-[#4d2c91] hover:bg-[#3a216e] text-white px-8 py-3 rounded-full font-bold text-lg transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></svg>
+                    Download the Free App
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download / Steps Section -->
+    <section id="download" class="py-20 bg-[#4d2c91] text-white relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+            <svg class="absolute -top-20 -left-20 w-96 h-96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <svg class="absolute bottom-20 right-20 w-64 h-64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">How to Get Started for Free.</h2>
+                <p class="text-purple-100 text-lg max-w-2xl mx-auto">
+                    <span class="fc-assoc-name">Your Associate</span> shared this page so you can explore the app firsthand with zero pressure.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Step 1 -->
+                <div class="relative">
+                    <div
+                        class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 h-full hover:bg-white/20 transition">
+                        <div
+                            class="w-12 h-12 bg-white text-[#4d2c91] rounded-full flex items-center justify-center font-bold text-xl mb-4 shadow-lg">
+                            1</div>
+                        <h3 class="text-xl font-bold mb-3">Download the Free App</h3>
+                        <p class="text-purple-100 text-sm leading-relaxed">Click the <strong>Download App</strong> button below. It is important you use the link on this page so <span class="partner-name-step fc-assoc-name">Your Associate</span> can properly support you.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-20">
+                        <svg class="w-8 h-8 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative">
+                    <div
+                        class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 h-full hover:bg-white/20 transition">
+                        <div
+                            class="w-12 h-12 bg-white text-[#4d2c91] rounded-full flex items-center justify-center font-bold text-xl mb-4 shadow-lg">
+                            2</div>
+                        <h3 class="text-xl font-bold mb-3">Create Your Free Account</h3>
+                        <p class="text-purple-100 text-sm leading-relaxed">Enter your email and create a secure password. This gives you instant access to begin exploring your options.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-20">
+                        <svg class="w-8 h-8 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative">
+                    <div
+                        class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 h-full hover:bg-white/20 transition">
+                        <div
+                            class="w-12 h-12 bg-white text-[#4d2c91] rounded-full flex items-center justify-center font-bold text-xl mb-4 shadow-lg">
+                            3</div>
+                        <h3 class="text-xl font-bold mb-3">Explore Free Resources</h3>
+                        <p class="text-purple-100 text-sm leading-relaxed">Select <strong>"Continue as free member"</strong> to explore the <strong>Legal Advice for Every Stage of Life</strong> section. See the value firsthand, and <span class="partner-name-step fc-assoc-name">Your Associate</span> will follow up with you to answer questions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a data-download-cta data-app-download href="#" data-ls-path="/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 bg-white text-[#4d2c91] px-10 py-4 rounded-full font-bold text-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition mx-auto">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></svg>
+                    Download the Free App
+                </a>
+                <p class="mt-4 text-sm text-purple-200 opacity-80">Available on iOS and Android &bull; No credit card required</p>
+                <p class="mt-2 text-xs text-purple-100 opacity-95">Your information is always private. Explore the free app at your own pace.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4 text-white">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                        <span class="font-bold text-xl">The Solutions App</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-xs">
+                        Shared by <span class="fc-assoc-name">Your Associate</span>, LegalShield Independent Associate.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#features" class="hover:text-white transition">Benefits</a></li>
+                        <li><a href="#stories" class="hover:text-white transition">Stories</a></li>
+                    <li><a href="#situations" class="hover:text-white transition">Common Situations</a></li>
+                    <li><a href="#diagnostic" class="hover:text-white transition">Situations Picker</a></li>
+                        <li><a href="#download" class="hover:text-white transition">Download App</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Free Access</h4>
+                    <p class="text-sm mb-4">Plan features, coverage, and availability vary by state.</p>
+                    <a data-download-cta data-app-download href="#" data-ls-path="/" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-medium">Download the Free App</a>
+                    <p class="mt-4 text-sm"><a class="text-indigo-400 hover:text-indigo-300 font-medium underline underline-offset-2" href="/" data-hl-back>Save my contact</a></p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-400 max-w-3xl mx-auto space-y-2">
+                <p>&copy; 2026 <span id="footer-copyright-name"><span class="fc-assoc-name">Your Associate</span>, LegalShield Independent Associate</span>. All rights reserved.</p>
+                <p>Shared by <span class="fc-assoc-name">Your Associate</span>, LegalShield Independent Associate.</p>
+                <p>This page is owned and operated by a LegalShield Independent Associate for informational purposes and is not the official corporate website.</p>
+                <p>LegalShield, IDShield, and Pre-Paid Legal Services, Inc. are registered trademarks. This page does not provide legal or financial advice. Plan features, coverage, and availability vary by state.</p>
+                <p><a class="hover:text-white transition underline underline-offset-2" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 p-3 z-[60] shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+        <a data-download-cta data-app-download href="#" data-ls-path="/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full bg-[#4d2c91] hover:bg-[#3a216e] text-white py-3 rounded-full font-bold text-base transition shadow-md">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></svg>
+            Download the Free App
+        </a>
+    </div>
+
+    <!-- Referral Required Modal (same behavior as Make-A-Will) -->
+    <div id="referral-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeReferralModal()"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 transform transition-all text-center">
+            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Referral Required</h3>
+            <p class="text-slate-600 mb-8">
+                To download the free app, please use the link shared by your LegalShield Independent Associate.
+            </p>
+            <button type="button" onclick="closeReferralModal()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl transition shadow-md">
+                Got it
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // =========================================================
+        // Field Card door: Solutions App.
+        // Associate details come from the card as filled placeholders, not from getAffiliate.
+        // Placeholders: first_name, full_name, username, phone, photo_url, card_url, resolution_url.
+        // App download link: the associate's resolution_url when filled, otherwise
+        // https://share.legalshield.com/{username}/legalshield (same pattern as the source page).
+        // =========================================================
+        const FC = { firstName: "", fullName: "", username: "", phone: "", photoUrl: "", cardUrl: "/", resolutionUrl: "" };
+        const FALLBACK_NAME = 'Your LegalShield Independent Associate';
+        const BASE_DOWNLOAD_URL = 'https://share.legalshield.com/';
+
+        function filled(v) {
+            v = String(v || '').trim();
+            return v && !/^\{\{.*\}\}$/.test(v) ? v : '';
+        }
+
+        function sanitizeUsername(raw) {
+            const clean = filled(raw)
+                .replace(/^https?:\/\//i, '')
+                .replace(/\.legalshieldassociate\.com.*$/i, '')
+                .replace(/\/.*$/, '')
+                .replace(/\s+/g, '');
+            if (!clean || !/^[a-zA-Z0-9][a-zA-Z0-9._\-]{0,63}$/.test(clean)) return null;
+            return clean;
+        }
+
+        function appDownloadUrl() {
+            const slug = sanitizeUsername(FC.username);
+            return slug ? 'https://' + encodeURIComponent(slug.toLowerCase()) + '.legalshieldassociate.com/' : null;
+        }
+
+        function openReferralModal() {
+            const modal = document.getElementById('referral-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+        function closeReferralModal() {
+            const modal = document.getElementById('referral-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function setDownloadLinks(url) {
+            document.querySelectorAll('[data-download-cta]').forEach((cta) => {
+                if (!url) {
+                    cta.setAttribute('href', '#');
+                    cta.removeAttribute('target');
+                    cta.removeAttribute('rel');
+                    cta.onclick = (e) => { e.preventDefault(); openReferralModal(); };
+                    return;
+                }
+                cta.setAttribute('href', url);
+                cta.setAttribute('target', '_blank');
+                cta.setAttribute('rel', 'noopener noreferrer');
+                cta.onclick = null;
+            });
+        }
+
+        function initialsOf(name) {
+            const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+            if (!parts.length) return '';
+            const first = parts[0][0] || '';
+            const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
+            return (first + last).toUpperCase();
+        }
+
+        function applyAssociateFace() {
+            const img = document.getElementById('associate-face');
+            const badge = document.getElementById('associate-initials');
+            const url = filled(FC.photoUrl);
+            const showInitials = () => {
+                if (img) { img.classList.add('hidden'); img.removeAttribute('src'); }
+                if (badge) {
+                    const ini = initialsOf(filled(FC.fullName));
+                    badge.textContent = ini || '';
+                    badge.classList.toggle('hidden', !ini);
+                    if (!ini) badge.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/></svg>';
+                }
+            };
+            if (!img || !/^(https:\/\/|\/)/i.test(url)) { showInitials(); return; }
+            img.onload = () => { img.classList.remove('hidden'); if (badge) badge.classList.add('hidden'); };
+            img.onerror = showInitials;
+            img.src = url;
+            if (img.complete) { if (img.naturalWidth) img.onload(); else showInitials(); }
+        }
+
+        function applyPhone() {
+            const phone = filled(FC.phone).replace(/[^0-9+]/g, '');
+            const phoneLink = document.getElementById('associate-phone-link');
+            const smsLink = document.getElementById('associate-sms-link');
+            const divider = document.getElementById('associate-divider');
+            const backDivider = document.getElementById('fc-back-divider');
+            const ok = /^\+?[0-9]{7,15}$/.test(phone);
+            if (ok) {
+                const first = filled(FC.firstName) || filled(FC.fullName).split(/\s+/)[0] || '';
+                if (phoneLink) { phoneLink.setAttribute('href', `tel:${phone}`); phoneLink.classList.remove('hidden'); }
+                if (smsLink) {
+                    smsLink.setAttribute('href', '#hl-form-section');
+                    smsLink.classList.remove('hidden');
+                }
+                if (divider) divider.classList.remove('hidden');
+                if (backDivider) backDivider.classList.remove('hidden');
+            } else {
+                [phoneLink, smsLink, divider, backDivider].forEach((el) => {
+                    if (!el) return;
+                    el.classList.add('hidden');
+                    if (el.tagName === 'A') el.setAttribute('href', '#');
+                });
+            }
+        }
+
+        function adjustNavForBanner() {
+            const banner = document.getElementById('associate-banner');
+            const guestBanner = document.getElementById('guest-banner');
+            const nav = document.getElementById('main-nav');
+            const heroSection = document.getElementById('hero-section');
+            let bannerH = 0;
+            if (banner && !banner.classList.contains('hidden')) bannerH = banner.offsetHeight;
+            else if (guestBanner && !guestBanner.classList.contains('hidden')) bannerH = guestBanner.offsetHeight;
+            if (bannerH > 0 && nav) {
+                nav.style.top = bannerH + 'px';
+                if (heroSection) heroSection.style.paddingTop = (bannerH + 80 + 48 + 40) + 'px';
+            } else if (nav) {
+                nav.style.top = '0';
+                if (heroSection) heroSection.style.paddingTop = '';
+            }
+        }
+
+        function applyAssociate() {
+            const banner = document.getElementById('associate-banner');
+            const guestBanner = document.getElementById('guest-banner');
+            const fullName = filled(FC.fullName);
+            const firstName = filled(FC.firstName) || (fullName ? fullName.split(/\s+/)[0] : '');
+            const displayName = fullName || FALLBACK_NAME;
+            const namedEl = document.getElementById('associate-shared-named');
+            const fbEl = document.getElementById('associate-shared-fallback');
+            if (namedEl) namedEl.classList.toggle('hidden', !fullName);
+            if (fbEl) fbEl.classList.toggle('hidden', !!fullName);
+            const url = appDownloadUrl();
+
+            document.querySelectorAll('.fc-assoc-name').forEach((el) => { el.textContent = displayName; });
+            document.querySelectorAll('.fc-assoc-first').forEach((el) => { el.textContent = firstName || 'your associate'; });
+            const nameEl = document.getElementById('associate-name');
+            if (nameEl) nameEl.textContent = displayName;
+
+            // Card links: keep the filled card_url; if missing, fall back to the path form.
+            const cardUrl = filled(FC.cardUrl);
+            document.querySelectorAll('a[href^="/"]').forEach((a) => {
+                const suffix = a.getAttribute('href').slice('/'.length);
+                const slug = sanitizeUsername(FC.username);
+                a.setAttribute('href', (cardUrl || (slug ? '/' + slug : '/')) + suffix);
+            });
+
+            applyAssociateFace();
+            applyPhone();
+            setDownloadLinks(url);
+
+            if (!url) {
+                // No associate on this door: show the Referral Required banner.
+                if (banner) banner.classList.add('hidden');
+                if (guestBanner) guestBanner.classList.remove('hidden');
+            } else {
+                if (guestBanner) guestBanner.classList.add('hidden');
+                if (banner) banner.classList.remove('hidden');
+            }
+            adjustNavForBanner();
+            if (window.__tnvPaintViewerName) window.__tnvPaintViewerName();
+        }
+
+        // Interactive scenario picker data (widget kept; copy rewritten, no costs or stats)
+        const scenarios = {
+            speeding: {
+                title: "Speeding Ticket / Traffic Stop",
+                description: "Many people just pay a ticket without knowing their options or what questions to ask first. A traffic stop is a legal question, and it helps to understand it before you decide what to do.",
+                helps: "Talk with a provider lawyer about your options before you decide what to do."
+            },
+            fender_bender: {
+                title: "Fender Bender Dispute",
+                description: "After a minor accident, questions about fault, repairs, and insurance can be confusing. Most people are unsure what to say or who to ask.",
+                helps: "Ask a provider lawyer about the dispute and what to consider before you respond to the insurance company."
+            },
+            deposit: {
+                title: "Unreturned Security Deposit",
+                description: "When a landlord keeps a deposit, many tenants walk away frustrated because they are unsure how to respond or what their rights are.",
+                helps: "Ask a provider lawyer about your rights and request a review or letter when covered."
+            },
+            repair: {
+                title: "Contractor Abandoned Repairs",
+                description: "When a contractor takes payment and does not finish the work, most people feel stuck and do not know where to start.",
+                helps: "Talk with a provider lawyer about your options and the next steps available to you."
+            },
+            gym_contract: {
+                title: "Unfair Gym/Service Contract",
+                description: "Subscription and service contracts can include auto renewal terms and fees buried in fine print that are easy to miss when you sign.",
+                helps: "Have a provider lawyer review the contract and explain the terms before you respond."
+            },
+            credit: {
+                title: "Inaccurate Credit Report Item",
+                description: "An inaccurate item on a credit report can sit there for a long time because disputing it feels overwhelming.",
+                helps: "Get guidance from a provider lawyer on how to dispute inaccurate items."
+            },
+            will: {
+                title: "No Will or Estate Plan",
+                description: "Many people put off a Will year after year because they do not know where to start.",
+                helps: "Start your standard Will through your membership with help from your provider law firm."
+            },
+            probate: {
+                title: "Unresolved Probate/Inheritance",
+                description: "Settling an estate after a loss can be emotionally draining, and the court steps are often unfamiliar to families.",
+                helps: "Ask a provider lawyer questions about the probate process so you know where to begin."
+            }
+        };
+
+        function switchCategory(catId) {
+            document.querySelectorAll('.category-issues').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`issues-${catId}`).classList.remove('hidden');
+            document.querySelectorAll('.category-tab-btn').forEach(btn => {
+                btn.className = "category-tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+            document.getElementById(`tab-${catId}`).className = "category-tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition bg-[#4d2c91] text-white";
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.classList.remove('border-[#4d2c91]', 'bg-indigo-50/20');
+            });
+        }
+
+        function selectScenario(scenarioKey) {
+            const scenario = scenarios[scenarioKey];
+            if (!scenario) return;
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.classList.remove('border-[#4d2c91]', 'bg-indigo-50/20');
+            });
+            const activeBtn = event.currentTarget;
+            if (activeBtn) activeBtn.classList.add('border-[#4d2c91]', 'bg-indigo-50/20');
+            document.getElementById('calc-intro').classList.add('hidden');
+            const results = document.getElementById('calc-result-container');
+            results.classList.remove('hidden');
+            document.getElementById('calc-title').textContent = scenario.title;
+            document.getElementById('calc-description').textContent = scenario.description;
+            document.getElementById('calc-cost-lawyer').textContent = scenario.helps;
+        }
+
+        function resetCalculator() {
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.classList.remove('border-[#4d2c91]', 'bg-indigo-50/20');
+            });
+            document.getElementById('calc-result-container').classList.add('hidden');
+            document.getElementById('calc-intro').classList.remove('hidden');
+        }
+
+        // Feature Text Rotator
+        const rotWords = ["Traffic Tickets", "Wills & Estate Planning", "Contract Reviews", "Landlord Disputes", "Insurance Claims", "Credit Score Issues"];
+        let rotIndex = 0;
+        function rotateFeatureText() {
+            const el = document.getElementById('feature-text-rotator');
+            if (!el) return;
+            el.style.opacity = 0;
+            setTimeout(() => {
+                rotIndex = (rotIndex + 1) % rotWords.length;
+                el.textContent = rotWords[rotIndex];
+                el.style.opacity = 1;
+            }, 300);
+        }
+        setInterval(rotateFeatureText, 3000);
+
+        // Feature Slideshow Logic
+        let currentSlideIndex = 0;
+        const totalSlides = 4;
+        let slideInterval;
+
+        function gotoSlide(slideIndex) {
+            currentSlideIndex = slideIndex;
+            document.querySelectorAll('.feature-slide').forEach((slide, i) => {
+                slide.classList.add('hidden');
+                slide.classList.remove('opacity-100', 'scale-100');
+                slide.classList.add('opacity-0', 'scale-95', 'absolute', 'w-full', 'top-0');
+            });
+            const activeSlide = document.getElementById(`feature-slide-${slideIndex}`);
+            if (activeSlide) {
+                activeSlide.classList.remove('hidden', 'opacity-0', 'scale-95', 'absolute', 'w-full', 'top-0');
+                activeSlide.classList.add('opacity-100', 'scale-100');
+            }
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.getElementById(`slide-dot-${i}`);
+                if (dot) {
+                    dot.className = i === slideIndex ? "w-2.5 h-2.5 rounded-full bg-[#4d2c91] transition-all" : "w-2.5 h-2.5 rounded-full bg-slate-200 transition-all";
+                }
+            }
+            resetSlideInterval();
+        }
+
+        function nextSlide() {
+            gotoSlide((currentSlideIndex + 1) % totalSlides);
+        }
+
+        function resetSlideInterval() {
+            clearInterval(slideInterval);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyAssociate();
+            adjustNavForBanner();
+            resetSlideInterval();
+        });
+        window.addEventListener('resize', adjustNavForBanner);
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        function closeMenu() {
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+        }
+    </script>
+
+<section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Have a Question About the Solutions App?</h2>
+  <p class="hl-form-sub">Tap Text or Email below and your associate will send your link or answer your question.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+</main>
+<script>
+var DOOR_SLUG = "solutions";
+var FORM_KEY = "tools";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Have a Question About the Solutions App?"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+
+</html>

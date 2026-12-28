@@ -378,7 +378,7 @@
     function doorHtml(door, extraClass) {
       const icon = DOOR_ICONS[door.icon] || DOOR_ICONS.opportunity;
       return (
-        '<a class="door ' + extraClass + '" href="' + esc(door.href) + '" target="_blank" rel="noopener noreferrer">' +
+        '<a class="door ' + extraClass + '" href="' + esc(door.href) + '">' +
           '<span class="door-icon">' + icon + '</span>' +
           '<span class="door-copy">' +
             '<span class="door-title">' + esc(door.label) + '</span>' +
@@ -391,7 +391,7 @@
 
     function renderDoors(affiliate) {
       const section = document.getElementById('doors-section');
-      const model = buildDoorModel(affiliate.corporateUsername);
+      const model = buildDoorModel(affiliate.corporateUsername, activeHandle);
       const featuredHtml = model.featured.map((d) => doorHtml(d, '')).join('');
       const catsHtml = model.groups
         .map(

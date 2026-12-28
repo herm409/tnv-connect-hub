@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Voluntary Employee Benefits | LegalShield Independent Associate</title>
+  <style>
+
+    :root {
+      --navy-950: #061018;
+      --navy-900: #0B1F33;
+      --navy-800: #132C45;
+      --navy-700: #1D3D5E;
+      --gold-400: #C8A96E;
+      --gold-500: #B08D57;
+      --gold-700: #7A5E35;
+      --gold-100: #F4ECE0;
+      --paper: #F7F6F3;
+      --card: #FFFFFF;
+      --line: #E4DFD5;
+      --ink: #0B1F33;
+      --ink-muted: #425466;
+      --ink-soft: #5A6B7C;
+      --ok-bg: #EAF6EE;
+      --ok-ink: #175C34;
+      --warn-bg: #FDF4E3;
+      --warn-ink: #7A4F08;
+      --bad-bg: #FCECEB;
+      --bad-ink: #8E231D;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+      --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: #EAE6DF;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Standalone Door Page Styles (shared system for all 4 doors) */
+    .door-page {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Back to card: matched styling from the existing live doors, high-contrast ink on a light sticky bar. */
+    .door-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 246, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 18px;
+    }
+
+    .door-topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-card {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #14191F;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }@media (hover: hover) and (pointer: fine) { .back-card:hover { text-decoration: underline; } }
+
+    .door-id-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .door-hero {
+      background: linear-gradient(165deg, var(--navy-950) 0%, var(--navy-900) 65%, var(--navy-800) 100%);
+      color: #FFFFFF;
+      padding: 32px 20px 30px;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .door-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 10px;
+    }
+
+    .door-h1 {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.18;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #DCE4EE;
+      margin: 0 0 20px;
+      max-width: 60ch;
+    }
+
+    .host-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .host-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--gold-400);
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .host-avatar { position: relative; overflow: hidden; }
+    .host-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .host-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .host-role {
+      font-size: 13px;
+      color: #C8D4E2;
+      line-height: 1.3;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      background: var(--gold-400);
+      color: var(--navy-950);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--gold-400);
+      cursor: pointer;
+      transition: transform 150ms var(--ease-out), background 160ms var(--ease-out);
+    }
+
+
+    .cta-primary:active {
+      transform: scale(0.99);
+    }
+
+    .cta-sub {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: #C5D1DE;
+    }
+
+    .door-section {
+      padding: 28px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .door-section.alt {
+      background: #EFECE5;
+    }
+
+    .door-section.dark {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-bottom: 0;
+    }
+
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-700);
+      margin: 0 0 6px;
+    }
+
+    .door-section.dark .sec-kicker {
+      color: var(--gold-400);
+    }
+
+    .sec-h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.24;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .door-section.dark .sec-h2 {
+      color: #FFFFFF;
+    }
+
+    .sec-p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .door-section.dark .sec-p {
+      color: #DCE4EE;
+    }
+
+    .card-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.3;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .callout-box {
+      background: var(--gold-100);
+      border-left: 4px solid var(--gold-700);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .callout-box h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .callout-box p {
+      margin: 0;
+      font-size: 15px;
+      color: #2B3A4A;
+      line-height: 1.55;
+    }
+
+    /* Video & Photo Frames */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #061018;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .photo-figure {
+      margin: 16px 0 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .photo-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+
+    /* Interactive Cross-Sell Playbook in Door 1 (/ls) */
+    .playbook-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .pb-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 13px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .pb-btn[aria-selected="true"] {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stage-btn {
+      appearance: none;
+      border: 1px solid #CFC8BC;
+      background: #FAF8F4;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 11px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .stage-btn[aria-selected="true"] {
+      background: var(--gold-100);
+      border-color: var(--gold-700);
+      color: var(--ink);
+    }
+
+    /* Compliance Footer */
+    .door-footer {
+      background: var(--navy-950);
+      color: #B9C4D0;
+      padding: 24px 20px 28px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .door-footer p {
+      margin: 0 0 10px;
+    }
+
+    .door-footer .footer-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-400);
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 44px;
+      margin-top: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  
+    body { background: #F7F6F3; }
+    .door-h1 { font-size: clamp(29px, 4vw, 38px); }
+    @media (min-width: 720px) {
+      .card-stack.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .cta-primary { width: auto; min-width: 280px; }
+    }
+  </style>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style><style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+<body class="hl-shell hl-door-eb" data-door-slug="eb" data-ls-default-path="/benefits">
+
+
+          <main>
+<article class="door-page" data-door="eb">
+            <div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+
+
+            <section class="door-hero">
+              <div class="door-wrap">
+                <span class="eyebrow">For Employers &amp; Benefits Brokers</span>
+                <h1 class="door-h1">Add Voluntary Legal &amp; ID Benefits With Zero Budget Strain.</h1>
+                <p class="hero-lead">Personal legal and identity stress follows employees straight to work. See how employers offer voluntary PPLSI benefits with simple payroll setup and no added burden on HR.</p>
+
+
+                <div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request Employer Benefits Info</a></div>
+                <p class="cta-sub">Opens directly in your phone or email app.</p>
+              </div>
+            </section>
+
+            <section class="door-section">
+              <div class="door-wrap">
+                <p class="sec-kicker">The Real Workplace Problem</p>
+                <h2 class="sec-h2">Personal Stress Follows People to Work</h2>
+                <p class="sec-p">When an employee deals with a landlord dispute, a family legal issue, a traffic ticket, or a stolen identity, work slows down. They take unplanned time off, lose focus, and ask HR where to turn.</p>
+
+                <div class="card-stack cols-2">
+                  <div class="info-card">
+                    <h3>Zero Employer Premium Cost</h3>
+                    <p>Offered as a voluntary payroll deduction at group rates. You approve the offering, and employees pick if they want to join.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>Zero HR Claim Forms</h3>
+                    <p>Employees connect straight with their provider law firm or investigator through the member app, not through your HR desk.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>Real Restoration, Not Just Alerts</h3>
+                    <p>Identity protection includes Licensed Private Investigators who do the hard restoration work so staff are not stuck on hold all day.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>Practical Everyday Protection</h3>
+                    <p>Helps employees handle everyday legal needs like Wills, lease reviews, and consumer disputes before they turn into crises.</p>
+                  </div>
+                </div>
+
+                <div class="callout-box">
+                  <h3>Important Note for Employers</h3>
+                  <p>Legal plan services are for personal matters only. They cannot be used to take action against the employer offering the benefit. You are giving your team help with real life outside work, not fuel for a workplace fight.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="door-section alt">
+              <div class="door-wrap">
+                <p class="sec-kicker">Short Video Overview</p>
+                <h2 class="sec-h2">See How Voluntary Group Benefits Work</h2>
+                <p class="sec-p">Watch this quick overview of how LegalShield and IDShield fit cleanly alongside your existing benefits package.</p>
+                <div class="video-frame">
+                  <iframe
+                    src="https://player.vimeo.com/video/1179936534?badge=0&autopause=0&player_id=0&app_id=58479"
+                    title="Employee Benefits Overview"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowfullscreen
+                    loading="lazy"></iframe>
+                </div>
+              </div>
+            </section>
+
+            <section class="door-section">
+              <div class="door-wrap">
+                <p class="sec-kicker">Simple Setup</p>
+                <h2 class="sec-h2">Three Easy Steps to Offer It</h2>
+                <div class="card-stack">
+                  <div class="info-card">
+                    <h3>1. Quick 10-Minute Walkthrough</h3>
+                    <p>Review group rates, payroll setup, and common HR questions with your associate.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>2. Authorize Voluntary Payroll Deduction</h3>
+                    <p>Approve the benefit for your team with no required company premium.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>3. Employees Enroll Directly</h3>
+                    <p>Your team activates in the app, starts their Will, turns on ID monitoring, and calls a lawyer whenever life happens.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="door-section dark">
+              <div class="door-wrap">
+                <p class="sec-kicker">Next Step</p>
+                <h2 class="sec-h2">Schedule Your 10-Minute Employer Overview</h2>
+                <p class="sec-p">Text your associate with your company name and team size to see how fast you can put this in place for your staff.</p>
+                <div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request Employer Benefits Info</a></div>
+              </div>
+            </section>
+
+            <footer class="door-footer">
+              <div class="door-wrap">
+                <p><strong>Your Associate</strong>, Independent Associate with PPLSI. LegalShield and IDShield are products of Pre-Paid Legal Services, Inc. (PPLSI).</p>
+                <p>Voluntary employee benefits are offered via payroll deduction. Setup requires employer approval and carries no direct premium cost to the employer unless employer-paid options are selected. Provider law firms and Licensed Private Investigators deliver covered services. All Licensed Private Investigators are licensed in the state of Oklahoma. See plan documents for full terms, coverage, and limits.</p>
+                <a class="footer-back" href="/" data-hl-back>&larr; Back to your associate's card</a>
+              </div>
+            </footer>
+          </article>
+        
+
+<section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Request Voluntary Employer Benefits Info</h2>
+  <p class="hl-form-sub">Tap Text or Email below and your associate will share how voluntary benefits set up for a team.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+</main>
+<script>
+var DOOR_SLUG = "eb";
+var FORM_KEY = "business_and_b2b";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Request Voluntary Employer Benefits Info"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+</html>

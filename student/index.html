@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student | LegalShield Independent Associate</title>
+<style>
+
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --studio-bg: #111214;
+    --studio-bar: #181a1f;
+    --studio-border: rgba(255, 255, 255, 0.11);
+    --studio-ink: #f4f4f6;
+    --studio-muted: #a1a6b3;
+    --studio-pill: #23262e;
+    --studio-active: #f4f4f6;
+    --studio-active-ink: #111214;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--studio-bg);
+    color: var(--studio-ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100dvh;
+  }
+
+  button, a {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid #e2b459;
+    outline-offset: 2px;
+  }
+
+  /* Shared Door Utilities */
+  .door-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    min-height: 54px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .route-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .avatar-frame {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #27272f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: #ffffff;
+    transition: border-radius 180ms var(--ease-out);
+  }
+  .avatar-frame.is-circle {
+    border-radius: 999px;
+  }
+  .avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 20px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out);
+  }
+  .cta-primary:active {
+    transform: scale(0.98);
+  }
+  .cta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .back-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .device-shell.is-desktop .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .video-card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #09090d;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-cap {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* =====================================================
+     DOOR 1: STUDENT (/student)
+     Midnight charcoal + warm amber gold, Space Grotesk + Plus Jakarta Sans
+     ===================================================== */
+  .door-student {
+    background: #0b0b0f;
+    color: #f4f4f7;
+  }
+  .door-student .door-topbar {
+    background: rgba(11, 11, 15, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .door-student .back-link {
+    background: #171721;
+    color: #f4f4f7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .door-student .route-badge {
+    background: rgba(226, 180, 89, 0.14);
+    color: #f3cf7a;
+  }
+  .stu-ticker {
+    overflow: hidden;
+    background: #13131b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 9px 0;
+    white-space: nowrap;
+  }
+  .stu-ticker-track {
+    display: inline-flex;
+    gap: 28px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d6d6e0;
+    letter-spacing: 0.02em;
+    padding-left: 16px;
+    animation: stu-marquee 26s linear infinite;
+  }
+  @keyframes stu-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .stu-ticker-dot { color: #e2b459; }
+
+  .stu-assoc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #121219;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .stu-assoc-name { font-size: 14px; font-weight: 700; color: #ffffff; }
+  .stu-assoc-role { font-size: 12px; color: #b7b8c6; }
+
+  .stu-body {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 18px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .stu-eyebrow {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #f3cf7a;
+    margin-bottom: 8px;
+  }
+  .stu-h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    line-height: 1.14;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+  .stu-h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    line-height: 1.22;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #ffffff;
+  }
+  .stu-lead {
+    font-size: 16px;
+    line-height: 1.58;
+    color: #d6d7e2;
+    margin: 0;
+  }
+  .stu-hero-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-top: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: block;
+    background: #1a1a24;
+  }
+  .door-student .cta-primary {
+    background: #e2b459;
+    color: #0b0b0f;
+  }
+  .door-student .back-secondary {
+    color: #d6d7e2;
+  }
+
+  .stu-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .device-shell.is-desktop .stu-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stu-card {
+    background: #14141d;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .stu-card h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #f3cf7a;
+  }
+  .stu-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #d6d7e2;
+    margin: 0;
+  }
+
+  .stu-compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .device-shell.is-desktop .stu-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stu-col {
+    background: #14141d;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .stu-col--alt {
+    border-color: rgba(226, 180, 89, 0.45);
+    background: #18171f;
+  }
+  .stu-col h3 {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    color: #b7b8c6;
+  }
+  .stu-col--alt h3 { color: #f3cf7a; }
+  .stu-col ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #e4e5ef;
+  }
+  .stu-col li { margin-bottom: 6px; }
+
+  .door-student .video-card {
+    background: #14141d;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .door-student .video-cap { color: #f4f4f7; }
+
+  .stu-cta-box {
+    background: #161620;
+    border: 1px solid rgba(226, 180, 89, 0.35);
+    border-radius: 20px;
+    padding: 20px 18px;
+  }
+  .stu-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding-top: 18px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #9e9fb0;
+  }
+
+  /* Back to card: the same link the existing live doors use (Solutions App and Make-A-Will top bar). */
+  .back-card { color: #fde68a; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }@media (hover: hover) and (pointer: fine) { .back-card:hover { text-decoration: underline; } }
+
+.door-panel { display: block; }
+</style>
+<style>
+.fc-cta-stack{display:flex;flex-direction:column;gap:10px;width:100%;margin:14px 0;text-align:center}
+.fc-btn-primary,.fc-btn-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}
+.fc-btn-primary{background:#1c2d42;color:#fff}
+.fc-btn-email{background:transparent;color:#1c2d42;border:1.5px solid rgba(28,45,66,.28)}
+.fc-cta-dark .fc-btn-primary{background:#fff;color:#1c2d42}
+.fc-cta-dark .fc-btn-email{color:#fff;border-color:rgba(255,255,255,.6)}
+.fc-cta-help{margin:16px 0 6px;font-size:14px;font-weight:600}
+@media (min-width:768px){.fc-cta-stack{flex-direction:row;align-items:stretch}.fc-btn-primary,.fc-btn-email{flex:1 1 0;width:auto}}
+</style><style>
+/* Edition 2 embedded HighLevel form section */
+.hl-form-section {
+  max-width: 720px; margin: 36px auto 24px; padding: 24px 18px;
+  background: #f7f2e9; color: #10244a;
+  border: 1px solid #d6cdbc; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hl-form-section h2 {
+  margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #10244a;
+}
+.hl-form-section p.hl-form-sub {
+  margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #3d4a63;
+}
+.hl-form-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 14px; color: #10244a; font-weight: 700; text-decoration: underline;
+  font-size: 15px;
+}
+.hl-form-back:focus-visible { outline: 3px solid #e07b2a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+</style>
+<style id="fc-audit-fixes">.back-card{display:inline-flex;align-items:center;min-height:44px}</style>
+<link rel="stylesheet" href="/door-shell.css?v=1">
+</head>
+<body class="hl-shell hl-door-student" data-door-slug="student" data-ls-default-path="/">
+
+<main>
+<article aria-labelledby="tab-student" class="door-panel door-student is-active" id="panel-student">
+<div class="hl-topbar">
+  <div class="hl-topbar-inner">
+    <a class="hl-topbar-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+    <div class="hl-topbar-assoc">
+      <div class="hl-topbar-text">
+        <span class="hl-topbar-name">Your Associate</span>
+        <span class="hl-topbar-role">LegalShield Independent Associate</span>
+      </div>
+      <div class="hl-topbar-avatar" aria-hidden="true"><span>--</span><img src="" data-assoc-photo alt="" loading="eager" decoding="async" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+<div class="stu-hero-band"><div class="stu-hero-inner">
+<section>
+<div class="stu-eyebrow">For College Students</div>
+<h1 class="stu-h1">Build Real Business Skills Before You Ever Graduate.</h1>
+<p class="stu-lead">Classes teach theory, not how to lead or talk with real clients. Learn practical skills with a mentor team around your class schedule, with zero pressure.</p>
+<div class="cta-row">
+<div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request Student Info</a></div>
+<a class="back-secondary" href="/" data-hl-back>Back to your associate's card</a>
+</div>
+<img alt="Students collaborating after class" class="stu-hero-img" onerror="this.style.display='none';" src="/doors/student-hero.webp"/>
+</section>
+</div></div>
+<div class="stu-body">
+<section id="stu-why">
+<div class="stu-eyebrow">Designed around real life</div>
+<h2 class="stu-h2">Why this fits while you are in school or just after</h2>
+<div class="stu-cards">
+<div class="stu-card">
+<h3>Fits your classes</h3>
+<p>You pick your own blocks around exams, labs, and practice. School stays first.</p>
+</div>
+<div class="stu-card">
+<h3>Real mentorship</h3>
+<p>You learn directly from people who coach you step by step, not from a manual.</p>
+</div>
+<div class="stu-card">
+<h3>Skills that show up</h3>
+<p>Communication, follow-through, and leadership reps you can carry into any career.</p>
+</div>
+<div class="stu-card">
+<h3>No signup on this page</h3>
+<p>Your only next step is a short conversation to see if it fits your season.</p>
+</div>
+</div>
+</section>
+<section id="stu-fit">
+<div class="stu-eyebrow">Campus job vs this path</div>
+<h2 class="stu-h2">Same limited hours. A different kind of work.</h2>
+<div class="stu-compare">
+<div class="stu-col">
+<h3>Typical campus job</h3>
+<ul>
+<li>Fixed shifts set by a manager</li>
+<li>Hard to move around midterms</li>
+<li>Little leadership practice for your resume</li>
+</ul>
+</div>
+<div class="stu-col stu-col--alt">
+<h3>This independent path</h3>
+<ul>
+<li>Work from your phone in blocks you pick</li>
+<li>Hands-on coaching and team support</li>
+<li>Real people skills you keep after graduation</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="stu-stories">
+<div class="stu-eyebrow">Real students</div>
+<h2 class="stu-h2">Hear from students who started in school</h2>
+<div class="video-grid">
+<div class="video-card">
+<div class="video-wrap"><iframe allow="fullscreen; picture-in-picture" loading="lazy" src="https://player.vimeo.com/video/719579710?title=0&amp;byline=0&amp;portrait=0" title="Started while in school"></iframe></div>
+<div class="video-cap">Started while in school</div>
+</div>
+<div class="video-card">
+<div class="video-wrap"><iframe allow="fullscreen; picture-in-picture" loading="lazy" src="https://player.vimeo.com/video/1003363361?title=0&amp;byline=0&amp;portrait=0" title="Built around classes"></iframe></div>
+<div class="video-cap">Built around classes</div>
+</div>
+<div class="video-card">
+<div class="video-wrap"><iframe allow="fullscreen; picture-in-picture" loading="lazy" src="https://player.vimeo.com/video/1003351547?title=0&amp;byline=0&amp;portrait=0" title="Skills beyond the classroom"></iframe></div>
+<div class="video-cap">Skills beyond the classroom</div>
+</div>
+<div class="video-card">
+<div class="video-wrap"><iframe allow="fullscreen; picture-in-picture" loading="lazy" src="https://player.vimeo.com/video/1003669270?title=0&amp;byline=0&amp;portrait=0" title="A different kind of campus story"></iframe></div>
+<div class="video-cap">A different kind of campus story</div>
+</div>
+</div>
+</section>
+<section class="stu-cta-box" id="stu-contact">
+<div class="stu-eyebrow">One simple next step</div>
+<h2 class="stu-h2">Get a 15-minute overview and decide for yourself.</h2>
+<p class="stu-lead">Send a quick text to your associate. No pressure and no form to fill out.</p>
+<div class="cta-row">
+<div class="fc-cta-stack fc-cta-dark" role="group" aria-label="Connect with your associate"><a class="fc-btn-primary" href="#hl-form-section">Request Student Info</a></div>
+<a class="back-secondary" href="/" data-hl-back>Back to your associate's card</a>
+</div>
+</section>
+<footer class="stu-footer">
+Your Associate, LegalShield Independent Associate. Shared via Field Card. Individual results vary. This page shares an independent business overview, not a job offer. No income or results are promised. Results depend on your own effort and skill.
+          </footer>
+</div>
+</article>
+
+<section class="hl-form-section" id="hl-form-section" aria-labelledby="hl-form-title">
+  <h2 id="hl-form-title">Request Student Opportunity Info</h2>
+  <p class="hl-form-sub">Tap Text or Email below and your associate will share how mentorship and scheduling work.</p>
+  <p class="hl-form-trust">Opens directly in your phone or email app.</p>
+  <div id="doorForm"><p style="color:#5b6475;font-size:14px;">Loading direct contact options...</p></div>
+  <a class="hl-form-back" href="/" data-hl-back>&larr; Back to your associate&#39;s card</a>
+</section>
+</main>
+<script>
+var DOOR_SLUG = "student";
+var FORM_KEY = "opportunity";
+window.__HL_DOOR__ = {
+  doorSlug: DOOR_SLUG,
+  formKey: FORM_KEY,
+  formTitle: "Request Student Opportunity Info"
+};
+</script>
+<script type="module" src="/door-page.mjs"></script>
+
+</body>
+</html>
